@@ -75,16 +75,42 @@ public class FlexFilesystem extends Filesystem
         /* Use the actual layout for capacity because track 0 can have fewer sectors. */
         SystemInformationRecord sir = new Directory(blockDevice).sir;
         int totalBlocks = blockDevice.getBlockCount();
-        return ImmutableMap.of(FilesystemAttributes.VOLUME_NAME.name(),
-                StringUtils.substringBefore(sir.volumeLabel, "\0").stripTrailing(),
-                FilesystemAttributes.TOTAL_BLOCKS.name(),
-                Integer.toString(totalBlocks),
-                FilesystemAttributes.USED_BLOCKS.name(),
-                Integer.toString(totalBlocks - sir.freeSectorCount),
-                FilesystemAttributes.BLOCK_SIZE.name(),
-                Integer.toString(blockDevice.getBlockSize()),
-                "flex.volume_number",
-                Integer.toString(sir.volumeNumber));
+        ImmutableMap.Builder<String, String> attributes = ImmutableMap.<String, String>builder()
+                .put(FilesystemAttributes.VOLUME_NAME.name(),
+                        StringUtils.substringBefore(sir.volumeLabel, "\0").stripTrailing())
+                .put(FilesystemAttributes.TOTAL_BLOCKS.name(), Integer.toString(totalBlocks))
+                .put(FilesystemAttributes.USED_BLOCKS.name(),
+                        Integer.toString(totalBlocks - sir.freeSectorCount))
+                .put(FilesystemAttributes.BLOCK_SIZE.name(),
+                        Integer.toString(blockDevice.getBlockSize()))
+                .put("flex.volume_number", Integer.toString(sir.volumeNumber))
+                .put("flex.first_free_track", Integer.toString(sir.firstFreeTrack))
+                .put("flex.first_free_sector", Integer.toString(sir.firstFreeSector))
+                .put("flex.last_free_track", Integer.toString(sir.lastFreeTrack))
+                .put("flex.last_free_sector", Integer.toString(sir.lastFreeSector))
+                .put("flex.free_sector_count", Integer.toString(sir.freeSectorCount))
+                .put("flex.end_track", Integer.toString(sir.endTrack))
+                .put("flex.end_sector", Integer.toString(sir.endSector));
+        String creationDate = formatCreationDate(sir.year, sir.month, sir.day);
+        if (!creationDate.isEmpty())
+            attributes.put("flex.creation_date", creationDate);
+        return attributes.buildOrThrow();
+    }
+
+    private static String formatCreationDate(int year, int month, int day)
+    {
+        /* Expand two-digit years into 1975–2074. An empty string indicates an invalid date. */
+        if (year >= 100)
+            return "";
+        int fullYear = (year >= 75 ? 1900 : 2000) + year;
+        try
+        {
+            return LocalDate.of(fullYear, month, day).toString();
+        }
+        catch (DateTimeException ignored)
+        {
+            return "";
+        }
     }
 
     /* Directory operations are read-only and never stage block changes. */
@@ -227,29 +253,19 @@ public class FlexFilesystem extends Filesystem
 
             /* FLEX records the number of sectors, so the length includes any final padding. */
             int length = record.sectorCount * DATA_PAYLOAD_SIZE;
-            ImmutableMap.Builder<String, String> attributes = ImmutableMap.builder();
-            attributes.put(FileAttributes.FILENAME.name(), filename);
-            attributes.put(FileAttributes.LENGTH.name(), Integer.toString(length));
-            attributes.put(FileAttributes.FILE_TYPE.name(), "file");
-            attributes.put("flex.start_track", Integer.toString(record.startTrack));
-            attributes.put("flex.start_sector", Integer.toString(record.startSector));
-            attributes.put("flex.end_track", Integer.toString(record.endTrack));
-            attributes.put("flex.end_sector", Integer.toString(record.endSector));
-            attributes.put("flex.sector_count", Integer.toString(record.sectorCount));
-            attributes.put("flex.random_file_flag", Integer.toString(record.randomFileFlag));
-
-            /* Expand two-digit years into 1975–2074 and omit unset or invalid dates. */
-            if (record.year < 100)
-            {
-                int year = (record.year >= 75 ? 1900 : 2000) + record.year;
-                try
-                {
-                    LocalDate date = LocalDate.of(year, record.month, record.day);
-                    attributes.put(FileAttributes.CTIME.name(), date.toString());
-                } catch (DateTimeException ignored)
-                {
-                }
-            }
+            ImmutableMap.Builder<String, String> attributes = ImmutableMap.<String, String>builder()
+                    .put(FileAttributes.FILENAME.name(), filename)
+                    .put(FileAttributes.LENGTH.name(), Integer.toString(length))
+                    .put(FileAttributes.FILE_TYPE.name(), "file")
+                    .put("flex.start_track", Integer.toString(record.startTrack))
+                    .put("flex.start_sector", Integer.toString(record.startSector))
+                    .put("flex.end_track", Integer.toString(record.endTrack))
+                    .put("flex.end_sector", Integer.toString(record.endSector))
+                    .put("flex.sector_count", Integer.toString(record.sectorCount))
+                    .put("flex.random_file_flag", Integer.toString(record.randomFileFlag));
+            String creationDate = formatCreationDate(record.year, record.month, record.day);
+            if (!creationDate.isEmpty())
+                attributes.put(FileAttributes.CTIME.name(), creationDate);
 
             /* Expose the parsed metadata through the VFS directory entry. */
             dirent = Dirent.builder()
