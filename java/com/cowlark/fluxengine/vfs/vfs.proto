@@ -133,7 +133,10 @@ message RolandFsProto
   [(help) = "position of the directory", default = 39];
 }
 
-/* NEXT_TAG: 19 */
+message FlexFsProto
+{}
+
+/* NEXT_TAG: 20 */
 message FilesystemProto
 {
   enum FilesystemType
@@ -176,4 +179,5 @@ message FilesystemProto
   optional ZDosProto zdos = 16;
   optional RolandFsProto roland = 17;
   optional AcornAdfsProto acornadfs = 18;
+  optional FlexFsProto flex = 19;
 }
