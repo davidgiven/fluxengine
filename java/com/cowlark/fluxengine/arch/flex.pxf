@@ -50,7 +50,9 @@ option_group = [
                         layoutdata = [
                             {
                                 physical {
-                                    sector = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
                                 }
                             }
                         ]
@@ -84,7 +86,9 @@ option_group = [
                         layoutdata = [
                             {
                                 physical {
-                                    sector = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
                                 }
                             }
                         ]
@@ -94,6 +98,106 @@ option_group = [
                         ibm {
                             trackdata = [
                                 {
+                                    encoding = FM
+                                    gap2 = 9
+                                    gap3 = 12
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "147"
+                comment = "147kB 5.25\" 35-track SSDD (FHL)"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_40TRACK
+                        tracks = 35
+                        sides = 1
+                        layoutdata = [
+                            {
+                                track = 0
+                                physical {
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
+                                }
+                            },
+                            {
+                                track = 1
+                                up_to_track = 34
+                                physical {
+                                    start_sector = 1
+                                    count = 17
+                                    skew = 3
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    gap3 = 20
+                                },
+                                {
+                                    track = 0
+                                    encoding = FM
+                                    gap2 = 9
+                                    gap3 = 12
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "155"
+                comment = "155kB 5.25\" 35-track SSDD (FHL)"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_40TRACK
+                        tracks = 35
+                        sides = 1
+                        layoutdata = [
+                            {
+                                track = 0
+                                physical {
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
+                                }
+                            },
+                            {
+                                track = 1
+                                up_to_track = 34
+                                physical {
+                                    start_sector = 1
+                                    count = 18
+                                    skew = 3
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    gap3 = 20
+                                },
+                                {
+                                    track = 0
                                     encoding = FM
                                     gap2 = 9
                                     gap3 = 12
@@ -119,13 +223,17 @@ option_group = [
                             {
                                 side = 0
                                 physical {
-                                    sector = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
                                 }
                             },
                             {
                                 side = 1
                                 physical {
-                                    sector = [11, 13, 15, 17, 19, 12, 14, 16, 18, 20]
+                                    start_sector = 11
+                                    count = 10
+                                    skew = 2
                                 }
                             }
                         ]
@@ -160,13 +268,17 @@ option_group = [
                             {
                                 side = 0
                                 physical {
-                                    sector = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
                                 }
                             },
                             {
                                 side = 1
                                 physical {
-                                    sector = [11, 13, 15, 17, 19, 12, 14, 16, 18, 20]
+                                    start_sector = 11
+                                    count = 10
+                                    skew = 2
                                 }
                             }
                         ]
