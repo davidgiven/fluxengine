@@ -1,15 +1,29 @@
 package com.cowlark.fluxengine.vfs;
 
+import com.cowlark.fluxengine.core.Bytes;
+import com.cowlark.fluxengine.data.CylinderHeadSector;
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
+import org.apache.commons.lang3.StringUtils;
 import org.indunet.fastproto.ByteOrder;
+import org.indunet.fastproto.FastProto;
 import org.indunet.fastproto.annotation.BinaryType;
 import org.indunet.fastproto.annotation.StringType;
+import org.indunet.fastproto.annotation.StructArrayType;
 import org.indunet.fastproto.annotation.UInt16Type;
 import org.indunet.fastproto.annotation.UInt8Type;
+import java.io.IOException;
+import java.nio.file.FileSystemException;
+import java.util.HashSet;
+import java.util.Set;
 
 /* Stub for the FLEX filesystem. */
 public class FlexFilesystem extends Filesystem
 {
+    private static final int SECTOR_SIZE = 256;
+    private static final int DATA_PAYLOAD_SIZE = 252;
+
     public FlexFilesystem()
     {
         super(ImmutableSet.of());
@@ -50,12 +64,111 @@ public class FlexFilesystem extends Filesystem
         @UInt8Type(offset = 23) public int year;
     }
 
+    /* A directory sector stores its link before the ten directory entries. */
+    public static class DirectorySectorRecord
+    {
+        @UInt8Type(offset = 0) public int nextTrack;
+        @UInt8Type(offset = 1) public int nextSector;
+        @StructArrayType(offset = 16, length = 10,
+                element = DirectoryInformationRecord.class)
+        public DirectoryInformationRecord[] entries;
+    }
+
     /* A data sector starts with a link and a sequence number, followed by file data. */
     public static class SectorRecord
     {
         @UInt8Type(offset = 0) public int nextTrack;
         @UInt8Type(offset = 1) public int nextSector;
         @UInt16Type(offset = 2, byteOrder = ByteOrder.BIG) public int sequenceNumber;
-        @BinaryType(offset = 4, length = 252) public byte[] data;
+        @BinaryType(offset = 4, length = DATA_PAYLOAD_SIZE) public byte[] data;
+    }
+
+    /* Read a FLEX sector by its track and sector ID. Sector IDs continue across
+     * sides, so the link does not need to store a head number. */
+    private static Bytes getSector(BlockDevice blockDevice, int track, int sector) throws IOException
+    {
+        for (int head = 0; head < blockDevice.diskLayout.numLogicalHeads; head++)
+        {
+            CylinderHeadSector location = new CylinderHeadSector(track, head, sector);
+            Long blockId = blockDevice.diskLayout.blockIdByLogicalSectorLocation.get(location);
+            if (blockId != null)
+            {
+                Bytes data = blockDevice.getBlock(blockId.intValue());
+                if (data.size() != SECTOR_SIZE)
+                    throw new FileSystemException("invalid FLEX sector size at " + location);
+                return data;
+            }
+        }
+        throw new FileSystemException(String.format("FLEX sector %d/%d not found", track, sector));
+    }
+
+    static class FlexDirent
+    {
+        final DirectoryInformationRecord record;
+        final Dirent dirent;
+
+        FlexDirent(DirectoryInformationRecord record)
+        {
+            /* Preserve the parsed metadata and build the VFS name from its two components. */
+            this.record = record;
+            String filename = StringUtils.substringBefore(record.filename, "\0").stripTrailing();
+            String extension = StringUtils.substringBefore(record.extension, "\0").stripTrailing();
+            if (!extension.isEmpty())
+                filename += "." + extension;
+
+            /* FLEX records the number of sectors, so the length includes any final padding. */
+            int length = record.sectorCount * DATA_PAYLOAD_SIZE;
+            dirent = Dirent.builder()
+                    .setPath(VfsPath.root().resolve(filename))
+                    .setFilename(filename)
+                    .setLength(length)
+                    .setMode("")
+                    .setFileType(FileType.IS_FILE)
+                    .setAttributes(ImmutableMap.of(
+                            FileAttributes.FILENAME.name(), filename,
+                            FileAttributes.LENGTH.name(), Integer.toString(length),
+                            FileAttributes.FILE_TYPE.name(), "file"))
+                    .build();
+        }
+    }
+
+    static class Directory
+    {
+        final SystemInformationRecord sir;
+        final ImmutableList<FlexDirent> dirents;
+
+        Directory(BlockDevice blockDevice) throws IOException
+        {
+            /* Read the SIR at track 0, sector 3. The directory chain starts at sector 5. */
+            sir = FastProto.decode(getSector(blockDevice, 0, 3).toByteArray(),
+                    SystemInformationRecord.class);
+            ImmutableList.Builder<FlexDirent> entries = ImmutableList.builder();
+            Set<Integer> visited = new HashSet<>();
+            int track = 0;
+            int sector = 5;
+            while (track != 0 || sector != 0)
+            {
+                /* Reject broken links and cycles before reading the next directory sector. */
+                if (sector == 0 || !visited.add((track << 8) | sector))
+                    throw new FileSystemException(
+                            String.format("invalid FLEX directory link %d/%d", track, sector));
+                DirectorySectorRecord directorySector = FastProto.decode(
+                        getSector(blockDevice, track, sector).toByteArray(),
+                        DirectorySectorRecord.class);
+
+                /* Skip unused and deleted entries, then follow the sector's two-byte link. */
+                for (DirectoryInformationRecord entry : directorySector.entries)
+                {
+                    if (entry.filename.isEmpty())
+                        continue;
+                    char marker = entry.filename.charAt(0);
+                    if (marker != 0 && marker != 0xff)
+                        entries.add(new FlexDirent(entry));
+                }
+                track = directorySector.nextTrack;
+                sector = directorySector.nextSector;
+            }
+            dirents = entries.build();
+        }
     }
 }
