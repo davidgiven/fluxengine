@@ -34,6 +34,7 @@ public abstract class FilesystemOperation extends ReadWriteFluxOperation
             case MICRODOS -> new MicrodosFilesystem(fsConfig.getMicrodos(), blockDevice);
             case ZDOS -> new ZDosFilesystem(fsConfig.getZdos(), blockDevice);
             case ROLAND -> new RolandFilesystem(fsConfig.getRoland(), blockDevice);
+            case FLEX -> new FlexFilesystem(fsConfig.getFlex(),blockDevice);
         };
 
         try

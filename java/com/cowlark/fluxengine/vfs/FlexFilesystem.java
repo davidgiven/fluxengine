@@ -13,62 +13,163 @@ import org.indunet.fastproto.annotation.StringType;
 import org.indunet.fastproto.annotation.StructArrayType;
 import org.indunet.fastproto.annotation.UInt16Type;
 import org.indunet.fastproto.annotation.UInt8Type;
+
 import java.io.IOException;
 import java.nio.file.FileSystemException;
+import java.nio.file.InvalidPathException;
+import java.nio.file.NoSuchFileException;
 import java.util.HashSet;
 import java.util.Set;
 
-/* Stub for the FLEX filesystem. */
+/* Reads the FLEX volume information and directory. */
 public class FlexFilesystem extends Filesystem
 {
     private static final int SECTOR_SIZE = 256;
     private static final int DATA_PAYLOAD_SIZE = 252;
 
-    public FlexFilesystem()
+    private final BlockDevice blockDevice;
+
+    public FlexFilesystem(FlexFsProto config, BlockDevice blockDevice)
     {
-        super(ImmutableSet.of());
+        super(ImmutableSet.of(Capability.OP_LIST, Capability.OP_GETDIRENT, Capability.OP_GETFSDATA));
+        this.blockDevice = blockDevice;
+    }
+
+    @Override
+    public ImmutableMap<String, Dirent> list(VfsPath path) throws IOException
+    {
+        /* FLEX keeps all files in a single directory. */
+        if (!path.isRoot())
+            throw new NoSuchFileException(path.toString());
+
+        /* Index the live entries by their displayed filenames. */
+        Directory directory = new Directory(blockDevice);
+        ImmutableMap.Builder<String, Dirent> entries = ImmutableMap.builder();
+        for (FlexDirent entry : directory.dirents)
+            entries.put(entry.dirent.filename(), entry.dirent);
+        return entries.buildOrThrow();
+    }
+
+    @Override
+    public Dirent getDirent(VfsPath path) throws IOException
+    {
+        /* The root is virtual, and a file path has exactly one component. */
+        if (path.isRoot())
+            return ROOT_DIRENT;
+        if (path.segments().size() != 1)
+            throw new InvalidPathException(path.toString(), "Bad path");
+
+        /* Find the live entry with the requested name. */
+        Directory directory = new Directory(blockDevice);
+        for (FlexDirent entry : directory.dirents)
+            if (entry.dirent.path().equals(path))
+                return entry.dirent;
+        throw new NoSuchFileException(path.toString());
+    }
+
+    @Override
+    public ImmutableMap<String, String> getFilesystemMetadata() throws IOException
+    {
+        /* Use the actual layout for capacity because track 0 can have fewer sectors. */
+        SystemInformationRecord sir = new Directory(blockDevice).sir;
+        int totalBlocks = blockDevice.getBlockCount();
+        return ImmutableMap.of(
+                FilesystemAttributes.VOLUME_NAME.name(),
+                StringUtils.substringBefore(sir.volumeLabel, "\0").stripTrailing(),
+                FilesystemAttributes.TOTAL_BLOCKS.name(), Integer.toString(totalBlocks),
+                FilesystemAttributes.USED_BLOCKS.name(), Integer.toString(totalBlocks - sir.freeSectorCount),
+                FilesystemAttributes.BLOCK_SIZE.name(), Integer.toString(blockDevice.getBlockSize()),
+                "flex.volume_number", Integer.toString(sir.volumeNumber));
+    }
+
+    /* Directory operations are read-only and never stage block changes. */
+    @Override
+    public boolean isReadOnly()
+    {
+        return true;
+    }
+
+    @Override
+    public boolean needsFlushing()
+    {
+        return false;
+    }
+
+    @Override
+    public void flushChanges()
+    {
+    }
+
+    @Override
+    public void discardChanges()
+    {
     }
 
     /* Offsets are relative to the start of the system information sector. The first
      * 16 bytes precede the record. */
     public static class SystemInformationRecord
     {
-        @StringType(offset = 16, length = 11, charset = "ISO-8859-1") public String volumeLabel;
-        @UInt16Type(offset = 27, byteOrder = ByteOrder.BIG) public int volumeNumber;
-        @UInt8Type(offset = 29) public int firstFreeTrack;
-        @UInt8Type(offset = 30) public int firstFreeSector;
-        @UInt8Type(offset = 31) public int lastFreeTrack;
-        @UInt8Type(offset = 32) public int lastFreeSector;
-        @UInt16Type(offset = 33, byteOrder = ByteOrder.BIG) public int freeSectorCount;
-        @UInt8Type(offset = 35) public int month;
-        @UInt8Type(offset = 36) public int day;
-        @UInt8Type(offset = 37) public int year;
-        @UInt8Type(offset = 38) public int endTrack;
-        @UInt8Type(offset = 39) public int endSector;
+        @StringType(offset = 16, length = 11, charset = "ISO-8859-1")
+        public String volumeLabel;
+        @UInt16Type(offset = 27, byteOrder = ByteOrder.BIG)
+        public int volumeNumber;
+        @UInt8Type(offset = 29)
+        public int firstFreeTrack;
+        @UInt8Type(offset = 30)
+        public int firstFreeSector;
+        @UInt8Type(offset = 31)
+        public int lastFreeTrack;
+        @UInt8Type(offset = 32)
+        public int lastFreeSector;
+        @UInt16Type(offset = 33, byteOrder = ByteOrder.BIG)
+        public int freeSectorCount;
+        @UInt8Type(offset = 35)
+        public int month;
+        @UInt8Type(offset = 36)
+        public int day;
+        @UInt8Type(offset = 37)
+        public int year;
+        @UInt8Type(offset = 38)
+        public int endTrack;
+        @UInt8Type(offset = 39)
+        public int endSector;
     }
 
     /* Each directory sector holds ten 24-byte entries from byte offset 16. Offsets
      * here are relative to one entry. Latin-1 preserves the 0xff deletion marker. */
     public static class DirectoryInformationRecord
     {
-        @StringType(offset = 0, length = 8, charset = "ISO-8859-1") public String filename;
-        @StringType(offset = 8, length = 3, charset = "ISO-8859-1") public String extension;
-        @UInt8Type(offset = 13) public int startTrack;
-        @UInt8Type(offset = 14) public int startSector;
-        @UInt8Type(offset = 15) public int endTrack;
-        @UInt8Type(offset = 16) public int endSector;
-        @UInt16Type(offset = 17, byteOrder = ByteOrder.BIG) public int sectorCount;
-        @UInt8Type(offset = 19) public int randomFileFlag;
-        @UInt8Type(offset = 21) public int month;
-        @UInt8Type(offset = 22) public int day;
-        @UInt8Type(offset = 23) public int year;
+        @StringType(offset = 0, length = 8, charset = "ISO-8859-1")
+        public String filename;
+        @StringType(offset = 8, length = 3, charset = "ISO-8859-1")
+        public String extension;
+        @UInt8Type(offset = 13)
+        public int startTrack;
+        @UInt8Type(offset = 14)
+        public int startSector;
+        @UInt8Type(offset = 15)
+        public int endTrack;
+        @UInt8Type(offset = 16)
+        public int endSector;
+        @UInt16Type(offset = 17, byteOrder = ByteOrder.BIG)
+        public int sectorCount;
+        @UInt8Type(offset = 19)
+        public int randomFileFlag;
+        @UInt8Type(offset = 21)
+        public int month;
+        @UInt8Type(offset = 22)
+        public int day;
+        @UInt8Type(offset = 23)
+        public int year;
     }
 
     /* A directory sector stores its link before the ten directory entries. */
     public static class DirectorySectorRecord
     {
-        @UInt8Type(offset = 0) public int nextTrack;
-        @UInt8Type(offset = 1) public int nextSector;
+        @UInt8Type(offset = 0)
+        public int nextTrack;
+        @UInt8Type(offset = 1)
+        public int nextSector;
         @StructArrayType(offset = 16, length = 10,
                 element = DirectoryInformationRecord.class)
         public DirectoryInformationRecord[] entries;
@@ -77,10 +178,14 @@ public class FlexFilesystem extends Filesystem
     /* A data sector starts with a link and a sequence number, followed by file data. */
     public static class SectorRecord
     {
-        @UInt8Type(offset = 0) public int nextTrack;
-        @UInt8Type(offset = 1) public int nextSector;
-        @UInt16Type(offset = 2, byteOrder = ByteOrder.BIG) public int sequenceNumber;
-        @BinaryType(offset = 4, length = DATA_PAYLOAD_SIZE) public byte[] data;
+        @UInt8Type(offset = 0)
+        public int nextTrack;
+        @UInt8Type(offset = 1)
+        public int nextSector;
+        @UInt16Type(offset = 2, byteOrder = ByteOrder.BIG)
+        public int sequenceNumber;
+        @BinaryType(offset = 4, length = DATA_PAYLOAD_SIZE)
+        public byte[] data;
     }
 
     /* Read a FLEX sector by its track and sector ID. Sector IDs continue across

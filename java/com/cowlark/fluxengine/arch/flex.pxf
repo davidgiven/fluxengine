@@ -493,3 +493,7 @@ option_group = [
         ]
     }
 ]
+
+filesystem {
+    type = FLEX
+}

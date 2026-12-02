@@ -158,6 +158,7 @@ message FilesystemProto
     ZDOS = 14;
     ROLAND = 15;
     ACORNADFS = 16;
+    FLEX = 17;
   }
 
   optional FilesystemType type = 10
