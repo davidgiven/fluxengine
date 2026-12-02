@@ -46,8 +46,9 @@ public class FormatsTest
     @Test
     public void returnsAllConfigNames()
     {
-        assertThat(Formats.all()).hasSize(39);
+        assertThat(Formats.all()).hasSize(40);
         assertThat(Formats.all()).contains("ibm");
+        assertThat(Formats.all()).contains("flex");
         assertThat(Formats.all()).contains("_global_options");
     }
 
