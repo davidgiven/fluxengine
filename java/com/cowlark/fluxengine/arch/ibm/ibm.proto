@@ -6,7 +6,7 @@ option java_multiple_files = true;
 import "com/cowlark/fluxengine/config/common.proto";
 
 message IbmDecoderProto {
-  // Next: 11
+  /* Next: 11 */
   message TrackdataProto {
     optional int32 track = 7              [(help) = "if set, the format applies only to this track"];
     optional int32 head = 8                  [(help) = "if set, the format applies only to this head"];
@@ -22,14 +22,19 @@ message IbmDecoderProto {
 }
 
 message IbmEncoderProto {
-  // Next: 20
+  enum Encoding {
+    MFM = 0;
+    FM = 1;
+  }
+
+  /* Next: 20 */
   message TrackdataProto {
     optional int32 track = 15        [(help) = "if set, the format applies only to this track"];
     optional int32 head = 16            [(help) = "if set, the format applies only to this head"];
 
     optional bool emit_iam = 3          [default = true, (help) = "whether to emit an IAM record"];
     optional double target_clock_period_us = 5  [default = 4, (help) = "data clock rate on target disk"];
-    optional bool use_fm = 6            [default = false, (help) = "whether to use FM encoding rather than MFM"];
+    optional Encoding encoding = 6     [default = MFM, (help) = "the underlying encoding of this track"];
     optional int32 idam_byte = 7        [default = 0x5554, (help) = "16-bit raw bit pattern of IDAM byte"];
     optional int32 dam_byte = 8         [default = 0x5545, (help) = "16-bit raw bit pattern of DAM byte"];
     optional int32 gap0 = 9             [default = 80, (help) = "size of gap 1 (the post-index gap)"];

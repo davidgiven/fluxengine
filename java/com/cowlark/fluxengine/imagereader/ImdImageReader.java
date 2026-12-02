@@ -11,6 +11,7 @@ import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.encoders.EncoderProto;
 import com.cowlark.fluxengine.ibm.IbmEncoderProto;
+import com.cowlark.fluxengine.ibm.IbmEncoderProto.Encoding;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -207,7 +208,7 @@ public class ImdImageReader extends ImageReader
                  * per-track data */
                 trackdata.setTrack(track);
                 trackdata.setHead(head);
-                trackdata.setUseFm(fm[0]);
+                trackdata.setEncoding(fm[0] ? Encoding.FM : Encoding.MFM);
 
                 layoutdata.setTrack(track);
                 layoutdata.setSide(head);

@@ -3,11 +3,13 @@ comment = "TSC FLEX 5.25\" and 8\" disks"
 read_support_status = DINOSAUR
 write_support_status = DINOSAUR
 
-documentation = """
+documentation = [
+    """
 FLEX is an operating system for 6800 and 6809 based machines produced by Technical Systems Consultants in 1976. It originally started out as a single-user operating system intended for headless units (connected to serial terminals), later versions supported multiple users, multitasking, and was more Unix-like.
 
 The disks it uses are fairly ordinary IBM-scheme disks, and a variety of formats are supported; one interesting feature is that track 0 is always FM encoded, regardless of the rest of the disk. This makes them not dissimilar to some CP/M formats.
 """
+]
 
 image_reader {
     filename = "flex.img"
@@ -58,7 +60,7 @@ option_group = [
                         ibm {
                             trackdata = [
                                 {
-                                    use_fm = true
+                                    encoding = FM
                                     gap2 = 9
                                     gap3 = 12
                                     idam_byte = 62846
@@ -92,7 +94,7 @@ option_group = [
                         ibm {
                             trackdata = [
                                 {
-                                    use_fm = true
+                                    encoding = FM
                                     gap2 = 9
                                     gap3 = 12
                                     idam_byte = 62846
@@ -133,7 +135,7 @@ option_group = [
                         ibm {
                             trackdata = [
                                 {
-                                    use_fm = true
+                                    encoding = FM
                                     gap2 = 9
                                     gap3 = 12
                                     idam_byte = 62846
@@ -174,7 +176,7 @@ option_group = [
                         ibm {
                             trackdata = [
                                 {
-                                    use_fm = true
+                                    encoding = FM
                                     gap2 = 9
                                     gap3 = 12
                                     idam_byte = 62846
@@ -210,7 +212,7 @@ option_group = [
                                 {
                                     target_rotational_period_ms = 166.667
                                     target_clock_period_us = 2
-                                    use_fm = true
+                                    encoding = FM
                                     gap3 = 16
                                     idam_byte = 62846
                                     dam_byte = 62831
@@ -258,7 +260,7 @@ option_group = [
                                 },
                                 {
                                     track = 0
-                                    use_fm = true
+                                    encoding = FM
                                     gap3 = 16
                                     idam_byte = 62846
                                     dam_byte = 62831
@@ -300,7 +302,7 @@ option_group = [
                                 {
                                     target_rotational_period_ms = 166.667
                                     target_clock_period_us = 2
-                                    use_fm = true
+                                    encoding = FM
                                     gap3 = 16
                                     idam_byte = 62846
                                     dam_byte = 62831
@@ -365,7 +367,7 @@ option_group = [
                                 },
                                 {
                                     track = 0
-                                    use_fm = true
+                                    encoding = FM
                                     gap3 = 16
                                     idam_byte = 62846
                                     dam_byte = 62831

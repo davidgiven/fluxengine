@@ -10,6 +10,7 @@ import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.external.FormatType;
 import com.cowlark.fluxengine.ibm.IbmEncoderProto;
+import com.cowlark.fluxengine.ibm.IbmEncoderProto.Encoding;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -152,7 +153,7 @@ public class D88ImageReader extends ImageReader
 
                     trackdata.setTrack(cyl);
                     trackdata.setHead(head);
-                    trackdata.setUseFm(fm != 0);
+                    trackdata.setEncoding(fm != 0 ? Encoding.FM : Encoding.MFM);
                     if (fm != 0)
                     {
                         trackdata.setGapFillByte(0xffff);
