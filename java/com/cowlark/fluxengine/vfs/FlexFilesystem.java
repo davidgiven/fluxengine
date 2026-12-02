@@ -24,7 +24,7 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-/* Reads FLEX volume information, directory entries, and sequential files. */
+/* Reads FLEX volume information, directory entries, and file data. */
 public class FlexFilesystem extends Filesystem
 {
     private static final int SECTOR_SIZE = 256;
@@ -78,28 +78,31 @@ public class FlexFilesystem extends Filesystem
     @Override
     public Bytes getFile(VfsPath path) throws IOException
     {
-        /* Sequential files start directly with data. Random-access files have sector maps. */
+        /* Random-access files start with two map sectors, both numbered zero. */
         DirectoryInformationRecord entry = findFile(path).record;
-        if (entry.randomFileFlag != 0)
-            throw new FileSystemException(path.toString(), null,
-                    "FLEX random-access files are unsupported");
+        int mapSectors = entry.mapSectorCount();
+        int dataSectors = entry.sectorCount - mapSectors;
+        if (dataSectors < 0)
+            throw new FileSystemException(path.toString(), null, "truncated FLEX file sector map");
 
         /* Follow the links and copy the full payload of each sector, including any padding. */
-        Bytes data = new Bytes(entry.sectorCount * DATA_PAYLOAD_SIZE);
+        Bytes data = new Bytes(dataSectors * DATA_PAYLOAD_SIZE);
         ByteWriter writer = data.writer();
         int track = entry.startTrack;
         int sector = entry.startSector;
-        for (int sequence = 1; sequence <= entry.sectorCount; sequence++)
+        for (int sequence = 1 - mapSectors; sequence <= dataSectors; sequence++)
         {
             if (sector == 0)
                 throw new FileSystemException(path.toString(), null, "truncated FLEX sector chain");
             SectorRecord record = FastProto.decode(
                     getSector(blockDevice, track, sector).toByteArray(), SectorRecord.class);
-            if (record.sequenceNumber != sequence)
+            int expectedSequence = Math.max(0, sequence);
+            if (record.sequenceNumber != expectedSequence)
                 throw new FileSystemException(path.toString(), null, String.format(
                         "expected FLEX record %d at %d/%d, found %d",
-                        sequence, track, sector, record.sequenceNumber));
-            writer.write(record.data);
+                        expectedSequence, track, sector, record.sequenceNumber));
+            if (sequence > 0)
+                writer.write(record.data);
             track = record.nextTrack;
             sector = record.nextSector;
         }
@@ -233,6 +236,12 @@ public class FlexFilesystem extends Filesystem
         public int day;
         @UInt8Type(offset = 23)
         public int year;
+
+        /* A non-zero indicator means the file starts with a two-sector map. */
+        int mapSectorCount()
+        {
+            return randomFileFlag == 0 ? 0 : 2;
+        }
     }
 
     /* A directory sector stores its link before the ten directory entries. */
@@ -292,8 +301,9 @@ public class FlexFilesystem extends Filesystem
             if (!extension.isEmpty())
                 filename += "." + extension;
 
-            /* FLEX records the number of sectors, so the length includes any final padding. */
-            int length = record.sectorCount * DATA_PAYLOAD_SIZE;
+            /* The exported size excludes map sectors and includes any final data padding. */
+            int length = Math.max(0, record.sectorCount - record.mapSectorCount())
+                    * DATA_PAYLOAD_SIZE;
             ImmutableMap.Builder<String, String> attributes = ImmutableMap.<String, String>builder()
                     .put(FileAttributes.FILENAME.name(), filename)
                     .put(FileAttributes.LENGTH.name(), Integer.toString(length))
