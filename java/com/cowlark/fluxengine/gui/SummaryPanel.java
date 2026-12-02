@@ -246,9 +246,15 @@ public class SummaryPanel extends JPanel
 
         if (disk.tracksByPhysicalLocation.containsKey(pch))
         {
+            /* Count successful reads and the distinct sector IDs they recovered. */
             List<Sector> sectors = disk.sectorsByPhysicalLocation.get(pch);
             int totalSectors = sectors.size();
             int goodSectors = (int) sectors.stream().filter(it -> it.status == Status.OK).count();
+            long uniqueGoodSectors = sectors.stream()
+                    .filter(sector -> sector.status == Status.OK)
+                    .mapToInt(sector -> sector.logicalLocation.sector())
+                    .distinct()
+                    .count();
             int badSectors = totalSectors - goodSectors;
             int wantedSectors = ltl.numSectors;
 
@@ -256,16 +262,18 @@ public class SummaryPanel extends JPanel
                     """
                             %d sectors read
                             %d good sectors
+                            %d unique good sectors
                             %d bad sectors
                             %d sectors required""",
                     totalSectors,
                     goodSectors,
+                    uniqueGoodSectors,
                     badSectors,
                     wantedSectors);
 
-            if (goodSectors == wantedSectors)
+            if (uniqueGoodSectors == wantedSectors)
                 result.colour = StatusColour.OK.getColour();
-            else if (badSectors > 0)
+            else if ((badSectors > 0) || (uniqueGoodSectors > wantedSectors))
                 result.colour = StatusColour.BAD.getColour();
             else
                 result.colour = StatusColour.MISSING.getColour();
