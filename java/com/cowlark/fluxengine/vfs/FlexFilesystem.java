@@ -18,6 +18,8 @@ import java.io.IOException;
 import java.nio.file.FileSystemException;
 import java.nio.file.InvalidPathException;
 import java.nio.file.NoSuchFileException;
+import java.time.DateTimeException;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -73,13 +75,16 @@ public class FlexFilesystem extends Filesystem
         /* Use the actual layout for capacity because track 0 can have fewer sectors. */
         SystemInformationRecord sir = new Directory(blockDevice).sir;
         int totalBlocks = blockDevice.getBlockCount();
-        return ImmutableMap.of(
-                FilesystemAttributes.VOLUME_NAME.name(),
+        return ImmutableMap.of(FilesystemAttributes.VOLUME_NAME.name(),
                 StringUtils.substringBefore(sir.volumeLabel, "\0").stripTrailing(),
-                FilesystemAttributes.TOTAL_BLOCKS.name(), Integer.toString(totalBlocks),
-                FilesystemAttributes.USED_BLOCKS.name(), Integer.toString(totalBlocks - sir.freeSectorCount),
-                FilesystemAttributes.BLOCK_SIZE.name(), Integer.toString(blockDevice.getBlockSize()),
-                "flex.volume_number", Integer.toString(sir.volumeNumber));
+                FilesystemAttributes.TOTAL_BLOCKS.name(),
+                Integer.toString(totalBlocks),
+                FilesystemAttributes.USED_BLOCKS.name(),
+                Integer.toString(totalBlocks - sir.freeSectorCount),
+                FilesystemAttributes.BLOCK_SIZE.name(),
+                Integer.toString(blockDevice.getBlockSize()),
+                "flex.volume_number",
+                Integer.toString(sir.volumeNumber));
     }
 
     /* Directory operations are read-only and never stage block changes. */
@@ -170,8 +175,7 @@ public class FlexFilesystem extends Filesystem
         public int nextTrack;
         @UInt8Type(offset = 1)
         public int nextSector;
-        @StructArrayType(offset = 16, length = 10,
-                element = DirectoryInformationRecord.class)
+        @StructArrayType(offset = 16, length = 10, element = DirectoryInformationRecord.class)
         public DirectoryInformationRecord[] entries;
     }
 
@@ -223,16 +227,38 @@ public class FlexFilesystem extends Filesystem
 
             /* FLEX records the number of sectors, so the length includes any final padding. */
             int length = record.sectorCount * DATA_PAYLOAD_SIZE;
+            ImmutableMap.Builder<String, String> attributes = ImmutableMap.builder();
+            attributes.put(FileAttributes.FILENAME.name(), filename);
+            attributes.put(FileAttributes.LENGTH.name(), Integer.toString(length));
+            attributes.put(FileAttributes.FILE_TYPE.name(), "file");
+            attributes.put("flex.start_track", Integer.toString(record.startTrack));
+            attributes.put("flex.start_sector", Integer.toString(record.startSector));
+            attributes.put("flex.end_track", Integer.toString(record.endTrack));
+            attributes.put("flex.end_sector", Integer.toString(record.endSector));
+            attributes.put("flex.sector_count", Integer.toString(record.sectorCount));
+            attributes.put("flex.random_file_flag", Integer.toString(record.randomFileFlag));
+
+            /* Expand two-digit years into 1975–2074 and omit unset or invalid dates. */
+            if (record.year < 100)
+            {
+                int year = (record.year >= 75 ? 1900 : 2000) + record.year;
+                try
+                {
+                    LocalDate date = LocalDate.of(year, record.month, record.day);
+                    attributes.put(FileAttributes.CTIME.name(), date.toString());
+                } catch (DateTimeException ignored)
+                {
+                }
+            }
+
+            /* Expose the parsed metadata through the VFS directory entry. */
             dirent = Dirent.builder()
                     .setPath(VfsPath.root().resolve(filename))
                     .setFilename(filename)
                     .setLength(length)
                     .setMode("")
                     .setFileType(FileType.IS_FILE)
-                    .setAttributes(ImmutableMap.of(
-                            FileAttributes.FILENAME.name(), filename,
-                            FileAttributes.LENGTH.name(), Integer.toString(length),
-                            FileAttributes.FILE_TYPE.name(), "file"))
+                    .setAttributes(attributes.buildOrThrow())
                     .build();
         }
     }
@@ -245,8 +271,7 @@ public class FlexFilesystem extends Filesystem
         Directory(BlockDevice blockDevice) throws IOException
         {
             /* Read the SIR at track 0, sector 3. The directory chain starts at sector 5. */
-            sir = FastProto.decode(getSector(blockDevice, 0, 3).toByteArray(),
-                    SystemInformationRecord.class);
+            sir = FastProto.decode(getSector(blockDevice, 0, 3).toByteArray(), SystemInformationRecord.class);
             ImmutableList.Builder<FlexDirent> entries = ImmutableList.builder();
             Set<Integer> visited = new HashSet<>();
             int track = 0;
@@ -255,11 +280,10 @@ public class FlexFilesystem extends Filesystem
             {
                 /* Reject broken links and cycles before reading the next directory sector. */
                 if (sector == 0 || !visited.add((track << 8) | sector))
-                    throw new FileSystemException(
-                            String.format("invalid FLEX directory link %d/%d", track, sector));
-                DirectorySectorRecord directorySector = FastProto.decode(
-                        getSector(blockDevice, track, sector).toByteArray(),
-                        DirectorySectorRecord.class);
+                    throw new FileSystemException(String.format("invalid FLEX directory link %d/%d", track, sector));
+                DirectorySectorRecord directorySector = FastProto.decode(getSector(blockDevice,
+                        track,
+                        sector).toByteArray(), DirectorySectorRecord.class);
 
                 /* Skip unused and deleted entries, then follow the sector's two-byte link. */
                 for (DirectoryInformationRecord entry : directorySector.entries)
