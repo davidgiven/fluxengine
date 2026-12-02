@@ -1,5 +1,6 @@
 package com.cowlark.fluxengine.vfs;
 
+import com.cowlark.fluxengine.core.ByteWriter;
 import com.cowlark.fluxengine.core.Bytes;
 import com.cowlark.fluxengine.data.CylinderHeadSector;
 import com.google.common.collect.ImmutableList;
@@ -23,7 +24,7 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-/* Reads the FLEX volume information and directory. */
+/* Reads FLEX volume information, directory entries, and sequential files. */
 public class FlexFilesystem extends Filesystem
 {
     private static final int SECTOR_SIZE = 256;
@@ -33,7 +34,8 @@ public class FlexFilesystem extends Filesystem
 
     public FlexFilesystem(FlexFsProto config, BlockDevice blockDevice)
     {
-        super(ImmutableSet.of(Capability.OP_LIST, Capability.OP_GETDIRENT, Capability.OP_GETFSDATA));
+        super(ImmutableSet.of(Capability.OP_LIST, Capability.OP_GETDIRENT, Capability.OP_GETFSDATA,
+                Capability.OP_GETFILE));
         this.blockDevice = blockDevice;
     }
 
@@ -58,15 +60,54 @@ public class FlexFilesystem extends Filesystem
         /* The root is virtual, and a file path has exactly one component. */
         if (path.isRoot())
             return ROOT_DIRENT;
+        return findFile(path).dirent;
+    }
+
+    private FlexDirent findFile(VfsPath path) throws IOException
+    {
+        /* A FLEX file has exactly one path component. */
         if (path.segments().size() != 1)
             throw new InvalidPathException(path.toString(), "Bad path");
-
-        /* Find the live entry with the requested name. */
         Directory directory = new Directory(blockDevice);
         for (FlexDirent entry : directory.dirents)
             if (entry.dirent.path().equals(path))
-                return entry.dirent;
+                return entry;
         throw new NoSuchFileException(path.toString());
+    }
+
+    @Override
+    public Bytes getFile(VfsPath path) throws IOException
+    {
+        /* Sequential files start directly with data. Random-access files have sector maps. */
+        DirectoryInformationRecord entry = findFile(path).record;
+        if (entry.randomFileFlag != 0)
+            throw new FileSystemException(path.toString(), null,
+                    "FLEX random-access files are unsupported");
+
+        /* Follow the links and copy the full payload of each sector, including any padding. */
+        Bytes data = new Bytes(entry.sectorCount * DATA_PAYLOAD_SIZE);
+        ByteWriter writer = data.writer();
+        int track = entry.startTrack;
+        int sector = entry.startSector;
+        for (int sequence = 1; sequence <= entry.sectorCount; sequence++)
+        {
+            if (sector == 0)
+                throw new FileSystemException(path.toString(), null, "truncated FLEX sector chain");
+            SectorRecord record = FastProto.decode(
+                    getSector(blockDevice, track, sector).toByteArray(), SectorRecord.class);
+            if (record.sequenceNumber != sequence)
+                throw new FileSystemException(path.toString(), null, String.format(
+                        "expected FLEX record %d at %d/%d, found %d",
+                        sequence, track, sector, record.sequenceNumber));
+            writer.write(record.data);
+            track = record.nextTrack;
+            sector = record.nextSector;
+        }
+
+        /* The directory sector count must agree with the end-of-file link. */
+        if (track != 0 || sector != 0)
+            throw new FileSystemException(path.toString(), null, "unterminated FLEX sector chain");
+        return data;
     }
 
     @Override
