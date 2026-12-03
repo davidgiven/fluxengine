@@ -7,6 +7,7 @@ import com.cowlark.fluxengine.core.Logger;
 import com.cowlark.fluxengine.data.Geometry;
 import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -26,7 +27,8 @@ public class NsiImageReader extends ImageReader
         try
         {
             data = new Bytes(Files.readAllBytes(Path.of(config.getFilename())));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open input file");
         }
@@ -79,7 +81,8 @@ public class NsiImageReader extends ImageReader
                     if (head == 0)
                     { /* Head 0 is from track 0-34 */
                         sectorFileOffset = track * trackSize + sectorId * sectorSize;
-                    } else
+                    }
+                    else
                     { /* Head 1 is from track 70-35 */
                         sectorFileOffset = (trackSize * numCylinders) + /* Skip over side 0 */
                                 ((numCylinders - track - 1) * trackSize) + (sectorId *

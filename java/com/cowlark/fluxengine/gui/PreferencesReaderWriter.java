@@ -11,6 +11,7 @@ import sprouts.From;
 import sprouts.Pair;
 import sprouts.Var;
 import sprouts.Viewable;
+
 import javax.swing.JFileChooser;
 import java.io.File;
 import java.io.IOException;
@@ -148,10 +149,12 @@ public class PreferencesReaderWriter
             try
             {
                 return Files.readString(file, StandardCharsets.UTF_8);
-            } catch (NoSuchFileException e)
+            }
+            catch (NoSuchFileException e)
             {
                 return defaultValue;
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 throw new UncheckedIOException("Cannot read preference file " + file, e);
             }
@@ -169,7 +172,8 @@ public class PreferencesReaderWriter
             {
                 Files.createDirectories(configDirectory);
                 Files.writeString(file, value, StandardCharsets.UTF_8);
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 throw new UncheckedIOException("Cannot write preference file " + file, e);
             }

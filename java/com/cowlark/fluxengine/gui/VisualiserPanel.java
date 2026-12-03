@@ -8,6 +8,7 @@ import com.cowlark.fluxengine.data.DiskLayout;
 import com.cowlark.fluxengine.data.Track;
 import sprouts.From;
 import sprouts.Viewable;
+
 import javax.swing.JPanel;
 import javax.swing.UIManager;
 import java.awt.Color;
@@ -162,7 +163,8 @@ public class VisualiserPanel extends JPanel
         {
             drawSide(g2, 0, side0pos);
             drawSide(g2, 1, side1pos);
-        } finally
+        }
+        finally
         {
             g2.dispose();
         }

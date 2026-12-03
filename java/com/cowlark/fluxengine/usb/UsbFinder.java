@@ -14,6 +14,7 @@ import org.usb4java.DeviceDescriptor;
 import org.usb4java.DeviceHandle;
 import org.usb4java.DeviceList;
 import org.usb4java.LibUsb;
+
 import java.nio.ByteBuffer;
 import java.util.Set;
 
@@ -77,7 +78,8 @@ public class UsbFinder
 
                 candidates.add(candidate);
             }
-        } finally
+        }
+        finally
         {
             LibUsb.freeDeviceList(list, true);
         }
@@ -155,7 +157,8 @@ public class UsbFinder
                     "USB device at bus %d address %d not found (was it unplugged?)",
                     candidate.busNumber,
                     candidate.deviceAddress));
-        } finally
+        }
+        finally
         {
             LibUsb.freeDeviceList(list, true);
         }

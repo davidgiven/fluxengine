@@ -12,6 +12,7 @@ import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.encoders.Encoder;
 import com.cowlark.fluxengine.external.FmMfm;
 import com.cowlark.fluxengine.micropolis.MicropolisEncoderProto;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -96,7 +97,8 @@ public class MicropolisEncoder extends Encoder
                 System.err.println(
                         "Warning: checksum incorrect. Sector: " + sector.logicalLocation.sector());
             sectorData = sector.data;
-        } else
+        }
+        else
         {
             sectorData = new Bytes(0);
             ByteWriter writer = sectorData.writer();

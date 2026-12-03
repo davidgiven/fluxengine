@@ -10,6 +10,7 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 import sprouts.Var;
+
 import javax.swing.JButton;
 import java.awt.Component;
 

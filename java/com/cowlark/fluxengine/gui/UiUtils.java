@@ -19,6 +19,7 @@ import sprouts.Viewable;
 import swingtree.ComponentDelegate;
 import swingtree.UIForAnySwing;
 import swingtree.layout.Size;
+
 import javax.imageio.ImageIO;
 import javax.swing.Action;
 import javax.swing.Icon;
@@ -170,7 +171,8 @@ public class UiUtils
             return requireNonNull(
                     ImageIO.read(UiUtils.class.getResource(resource)),
                     "missing icon resource " + resource);
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new UncheckedIOException(e);
         }
@@ -219,7 +221,8 @@ public class UiUtils
             try
             {
                 callback.run();
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 throw new UncheckedIOException(e);
             }
@@ -232,7 +235,8 @@ public class UiUtils
             try
             {
                 return callback.get();
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 throw new UncheckedIOException(e);
             }

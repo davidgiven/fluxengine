@@ -3,6 +3,7 @@ package com.cowlark.fluxengine.core.flags;
 import com.google.common.collect.ImmutableList;
 import lombok.AccessLevel;
 import lombok.Getter;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;

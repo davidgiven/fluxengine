@@ -6,6 +6,7 @@ import com.cowlark.fluxengine.core.ByteReader;
 import com.cowlark.fluxengine.core.Bytes;
 import com.cowlark.fluxengine.core.FluxEngineException;
 import com.cowlark.fluxengine.data.Fluxmap;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -62,7 +63,8 @@ public final class Kryoflux
         try
         {
             return readStream(new Bytes(Files.readAllBytes(Path.of(filename))));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException(String.format(
                     "cannot open input file '%s': %s",
@@ -169,34 +171,41 @@ public final class Kryoflux
                         b = (b << 8) | br.read8();
                         writeFlux(fluxmap, indexmarks, br, streamdelta, extrasclks + b);
                         extrasclks = 0;
-                    } else if (b == 0x08)
+                    }
+                    else if (b == 0x08)
                     {
                         /* Nop1: do nothing */
-                    } else if (b == 0x09)
+                    }
+                    else if (b == 0x09)
                     {
                         /* Nop2: skip one byte */
                         br.skip(1);
-                    } else if (b == 0x0a)
+                    }
+                    else if (b == 0x0a)
                     {
                         /* Nop3: skip two bytes */
                         br.skip(2);
-                    } else if (b == 0x0b)
+                    }
+                    else if (b == 0x0b)
                     {
                         /* Ovl16: the next flux value is 0x10000 sclks longer
                          * than normal. */
                         extrasclks += 0x10000;
-                    } else if (b == 0x0c)
+                    }
+                    else if (b == 0x0c)
                     {
                         /* Flux3: triple byte value */
                         int ticks = br.readBe16(); /* yes, really big-endian */
                         writeFlux(fluxmap, indexmarks, br, streamdelta, extrasclks + ticks);
                         extrasclks = 0;
-                    } else if ((b >= 0x0e) && (b <= 0xff))
+                    }
+                    else if ((b >= 0x0e) && (b <= 0xff))
                     {
                         /* Flux1: single byte value */
                         writeFlux(fluxmap, indexmarks, br, streamdelta, extrasclks + b);
                         extrasclks = 0;
-                    } else
+                    }
+                    else
                         error("unknown stream block byte 0x%02x at 0x%08x", b, (long) br.pos() - 1);
                 }
             }

@@ -19,6 +19,7 @@ import com.cowlark.fluxengine.fluxsource.FluxSourceIterator;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -176,7 +177,8 @@ public class FluxSinkTest
                 assertThat(reader.read8()).isEqualTo('C');
                 assertThat(reader.read8()).isEqualTo(duration < 6_000_000 ? 1 : 3);
             }
-        } finally
+        }
+        finally
         {
             Files.delete(path);
         }
@@ -214,7 +216,8 @@ public class FluxSinkTest
                 assertThat(decoded.durationNs()).isWithin(100).of(map.durationNs());
             }
             assertThat(iterator.hasNext()).isFalse();
-        } finally
+        }
+        finally
         {
             Files.delete(path);
         }

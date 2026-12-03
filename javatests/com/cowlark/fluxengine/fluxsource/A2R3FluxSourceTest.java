@@ -10,6 +10,7 @@ import com.cowlark.fluxengine.data.Fluxmap;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -70,7 +71,8 @@ public class A2R3FluxSourceTest
                     .build());
             assertTrue(source instanceof A2R3FluxSource);
             return source;
-        } finally
+        }
+        finally
         {
             Files.delete(path);
         }

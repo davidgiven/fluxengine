@@ -23,6 +23,7 @@ import com.cowlark.fluxengine.usb.UsbFactory;
 import com.google.common.collect.ImmutableList;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
+
 import javax.imageio.ImageIO;
 import java.awt.Color;
 import java.awt.Font;
@@ -589,7 +590,8 @@ public class AnalyseDriveResponse implements Command
                     try
                     {
                         csv.printRecord(values);
-                    } catch (IOException e)
+                    }
+                    catch (IOException e)
                     {
                         throw new FluxEngineException("can't write CSV data: " + e.getMessage());
                     }
@@ -751,7 +753,8 @@ public class AnalyseDriveResponse implements Command
         try
         {
             ImageIO.write(image, format, new File(filename));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("can't write output file: " + e.getMessage());
         }
@@ -799,7 +802,8 @@ public class AnalyseDriveResponse implements Command
                 try
                 {
                     measure(device, config, period, tracks.get(0), frequencies);
-                } catch (IOException e)
+                }
+                catch (IOException e)
                 {
                     throw new FluxEngineException("I/O error during analysis: " + e.getMessage());
                 }

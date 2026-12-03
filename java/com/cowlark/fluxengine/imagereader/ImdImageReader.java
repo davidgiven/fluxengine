@@ -12,6 +12,7 @@ import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.encoders.EncoderProto;
 import com.cowlark.fluxengine.ibm.IbmEncoderProto;
 import com.cowlark.fluxengine.ibm.IbmEncoderProto.Encoding;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -88,7 +89,8 @@ public class ImdImageReader extends ImageReader
         try
         {
             data = new Bytes(Files.readAllBytes(Path.of(config.getFilename())));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("IMD: cannot open input file");
         }
@@ -213,7 +215,8 @@ public class ImdImageReader extends ImageReader
                 layoutdata.setTrack(track);
                 layoutdata.setSide(head);
                 layoutdata.setSectorSize(sectorSize);
-            } else if (trackSectorSize != sectorSize)
+            }
+            else if (trackSectorSize != sectorSize)
             {
                 throw new FluxEngineException(
                         "IMD: multiple sector sizes per track are currently unsupported");
@@ -325,7 +328,8 @@ public class ImdImageReader extends ImageReader
                             sector.logicalLocation.head(),
                             sector.logicalLocation.sector());
                     blnOptionalCylinderMap = false;
-                } else
+                }
+                else
                     sector.logicalLocation = new CylinderHeadSector(
                             track,
                             sector.logicalLocation.head(),
@@ -339,7 +343,8 @@ public class ImdImageReader extends ImageReader
                                     optionalheadMap.get(s),
                                     sector.logicalLocation.sector());
                     blnOptionalHeadMap = false;
-                } else
+                }
+                else
                     sector.logicalLocation =
                             new CylinderHeadSector(
                                     sector.logicalLocation.cylinder(),

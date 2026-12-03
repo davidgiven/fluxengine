@@ -9,6 +9,7 @@ import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.data.Track;
 import com.google.common.collect.ImmutableSortedSet;
 import lombok.Builder;
+
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;

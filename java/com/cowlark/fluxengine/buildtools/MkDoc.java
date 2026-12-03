@@ -5,6 +5,7 @@ import com.cowlark.fluxengine.config.OptionGroupProto;
 import com.cowlark.fluxengine.config.OptionProto;
 import com.cowlark.fluxengine.data.Formats;
 import com.google.common.collect.ImmutableList;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -75,7 +76,8 @@ public class MkDoc
             {
                 for (OptionProto option : formatGroup.getOptionList())
                     addExample(examples, write, name, option);
-            } else
+            }
+            else
                 addExample(examples, write, name, null);
 
             ImmutableList<String> list = examples.build();
@@ -126,7 +128,8 @@ public class MkDoc
 
                         for (OptionProto option : config.getOptionList())
                             writer.printf("  - `%s`: %s%n", option.getName(), option.getComment());
-                    } else
+                    }
+                    else
                         writer.print("(no options)\n");
                     writer.println();
 
@@ -138,7 +141,8 @@ public class MkDoc
 
                 for (int i = 1; i < documentation.size(); i++)
                     writer.printf("%s%n", documentation.get(i));
-            } else
+            }
+            else
                 writer.print("(This format has no documentation. Please file a bug.)\n");
         }
     }

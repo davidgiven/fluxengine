@@ -12,6 +12,7 @@ import com.cowlark.fluxengine.core.Logger;
 import com.cowlark.fluxengine.data.Fluxmap;
 import com.cowlark.fluxengine.data.FluxmapReader;
 import com.cowlark.fluxengine.decoders.DecoderProto;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,12 +40,14 @@ class ApplesauceUsbDevice extends UsbDevice
                         s));
 
             doCommand("client:v2");
-        } catch (RuntimeException e)
+        }
+        catch (RuntimeException e)
         {
             try
             {
                 serial.close();
-            } catch (RuntimeException suppressed)
+            }
+            catch (RuntimeException suppressed)
             {
                 e.addSuppressed(suppressed);
             }
@@ -131,7 +134,8 @@ class ApplesauceUsbDevice extends UsbDevice
             {
                 result.add(current.toString());
                 current.setLength(0);
-            } else
+            }
+            else
                 current.append(c);
         }
         result.add(current.toString());
@@ -180,7 +184,8 @@ class ApplesauceUsbDevice extends UsbDevice
                 doCommand("motor:on");
                 doCommand("head:zero");
                 connected = true;
-            } catch (FluxEngineException e)
+            }
+            catch (FluxEngineException e)
             {
                 throw new FluxEngineException("Applesauce could not connect to a drive");
             }
@@ -218,7 +223,8 @@ class ApplesauceUsbDevice extends UsbDevice
             if (config.getVerbose())
                 System.out.println("<< " + r);
             return periodUs * 1e3;
-        } catch (FluxEngineException e)
+        }
+        catch (FluxEngineException e)
         {
             return 0;
         }
@@ -362,7 +368,8 @@ class ApplesauceUsbDevice extends UsbDevice
         try
         {
             sendrecv("disconnect");
-        } finally
+        }
+        finally
         {
             serial.close();
         }

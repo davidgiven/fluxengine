@@ -13,6 +13,7 @@ import com.cowlark.fluxengine.core.FluxEngineException;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -132,7 +133,8 @@ public class A2RFluxSourceTest
                                 .setFilename(path.toString())
                                 .build()));
             }
-        } finally
+        }
+        finally
         {
             Files.delete(path);
         }

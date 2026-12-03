@@ -78,7 +78,8 @@ public class FluxfileRmCommand implements Command
         {
             System.out.println("writing back file");
             Fl2FluxSink.saveFl2File(fluxFilename.get(), builder);
-        } else
+        }
+        else
             System.out.println("file not modified");
     }
 }

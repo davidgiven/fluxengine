@@ -4,6 +4,7 @@ import com.cowlark.fluxengine.algorithms.ReadWriteFluxOperation;
 import com.cowlark.fluxengine.config.ConfigException;
 import com.cowlark.fluxengine.config.FluxSourceSinkType;
 import lombok.SneakyThrows;
+
 import java.io.IOException;
 
 public abstract class FilesystemOperation extends ReadWriteFluxOperation
@@ -34,14 +35,15 @@ public abstract class FilesystemOperation extends ReadWriteFluxOperation
             case MICRODOS -> new MicrodosFilesystem(fsConfig.getMicrodos(), blockDevice);
             case ZDOS -> new ZDosFilesystem(fsConfig.getZdos(), blockDevice);
             case ROLAND -> new RolandFilesystem(fsConfig.getRoland(), blockDevice);
-            case FLEX -> new FlexFilesystem(fsConfig.getFlex(),blockDevice);
+            case FLEX -> new FlexFilesystem(fsConfig.getFlex(), blockDevice);
         };
 
         try
         {
             run(filesystem);
             filesystem.flushChanges();
-        } catch (Exception e)
+        }
+        catch (Exception e)
         {
             filesystem.discardChanges();
             throw e;

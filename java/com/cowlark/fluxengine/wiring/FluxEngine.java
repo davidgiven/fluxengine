@@ -10,6 +10,7 @@ import org.indunet.fastproto.annotation.StructArrayType;
 import org.indunet.fastproto.annotation.UInt16Type;
 import org.indunet.fastproto.annotation.UInt32Type;
 import org.indunet.fastproto.annotation.UInt8Type;
+
 import java.util.List;
 
 /**

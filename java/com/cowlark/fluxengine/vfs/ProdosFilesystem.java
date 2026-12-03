@@ -13,6 +13,7 @@ import com.cowlark.fluxengine.core.ByteWriter;
 import com.cowlark.fluxengine.core.Bytes;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystemException;
@@ -73,14 +74,16 @@ public class ProdosFilesystem extends Filesystem
         if (bitmapBlocks == 0)
         {
             allocationBitmap = new Bits(0);
-        } else
+        }
+        else
         {
             Bits full = getLogicalBlock(allocationBitmapLocation, bitmapBlocks).toBits();
             if (full.size() < totalBlocks)
             {
                 // Should not happen, but guard
                 allocationBitmap = full;
-            } else
+            }
+            else
             {
                 allocationBitmap = full.subBits(0, totalBlocks);
             }
@@ -115,7 +118,8 @@ public class ProdosFilesystem extends Filesystem
             if (block != 0)
             {
                 bw.write(getLogicalBlock(block));
-            } else
+            }
+            else
             {
                 bw.write(new Bytes(512));
             }
@@ -241,7 +245,8 @@ public class ProdosFilesystem extends Filesystem
                     if (indexBlock != 0)
                     {
                         readIndexBlock(getLogicalBlock(indexBlock), bw);
-                    } else
+                    }
+                    else
                     {
                         bw.write(new Bytes(128 * 1024));
                     }
@@ -345,7 +350,8 @@ public class ProdosFilesystem extends Filesystem
             if (parentPath == null || parentPath.isRoot())
             {
                 entryPath = VfsPath.of("/").resolve(filename);
-            } else
+            }
+            else
             {
                 entryPath = parentPath.resolve(filename);
             }
@@ -399,7 +405,8 @@ public class ProdosFilesystem extends Filesystem
             if ((headerByte & 0xf0) >= 0xe0)
             {
                 br.seek(0x2b);
-            } else
+            }
+            else
             {
                 br.seek(4);
             }

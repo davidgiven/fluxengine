@@ -6,6 +6,7 @@ import static java.util.Objects.requireNonNull;
 import com.cowlark.fluxengine.core.EmergencyStopException;
 import com.cowlark.fluxengine.core.FluxEngineException;
 import com.cowlark.fluxengine.vfs.Filesystem;
+
 import java.io.UncheckedIOException;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.Executor;
@@ -46,21 +47,26 @@ class FilesystemExecutor implements Executor
                 try
                 {
                     queue.take().run();
-                } catch (EmergencyStopException e)
+                }
+                catch (EmergencyStopException e)
                 {
                     throw e;
-                } catch (UncheckedIOException e)
+                }
+                catch (UncheckedIOException e)
                 {
                     onError.accept(e.getCause());
-                } catch (FluxEngineException e)
+                }
+                catch (FluxEngineException e)
                 {
                     onError.accept(e);
                 }
             }
-        } catch (InterruptedException e)
+        }
+        catch (InterruptedException e)
         {
             Thread.currentThread().interrupt();
-        } finally
+        }
+        finally
         {
             synchronized (this)
             {

@@ -34,6 +34,7 @@ import swingtree.ComponentDelegate;
 import swingtree.UI;
 import swingtree.UIForLabel;
 import swingtree.UIForPanel;
+
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JLabel;
@@ -471,12 +472,11 @@ public class ConfigurationPanel extends JPanel implements Scrollable
 
             UIForLabel<JLabel> item = switch (value)
             {
-                case DEVICE_SERIALPORT ->
-                        label("Greaseweazle: serial port").withIcon(UiUtils.createTintedIcon(
-                                HARDWARE_IMAGE,
-                                "hardware",
-                                foreground,
-                                background));
+                case DEVICE_SERIALPORT -> label("Greaseweazle: serial port").withIcon(UiUtils.createTintedIcon(
+                        HARDWARE_IMAGE,
+                        "hardware",
+                        foreground,
+                        background));
 
                 case DEVICE_FLUXFILE -> label("Flux file").withIcon(UiUtils.createTintedIcon(
                         FLUXFILE_IMAGE,

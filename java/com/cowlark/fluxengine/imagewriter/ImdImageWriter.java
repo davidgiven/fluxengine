@@ -8,6 +8,7 @@ import com.cowlark.fluxengine.core.Logger;
 import com.cowlark.fluxengine.data.Geometry;
 import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -34,7 +35,8 @@ public class ImdImageWriter extends ImageWriter
             throw new FluxEngineException(
                     "Can't write IMD files with this speed " + flags + ", and modulation " + mode +
                             ". Did you read a real disk?");
-        } else
+        }
+        else
         {
             flags = (int) (1000000.0 / flags);
         }
@@ -45,31 +47,37 @@ public class ImdImageWriter extends ImageWriter
             if (mode == ImdOutputProto.RecordingMode.RECMODE_FM)
             {
                 return 0;
-            } else
+            }
+            else
             {
                 return 3;
             }
-        } else if ((flags > 1475) && (flags < 1575)) /* SD disk */
+        }
+        else if ((flags > 1475) && (flags < 1575)) /* SD disk */
         {
             /* 300 kbps */
             if (mode == ImdOutputProto.RecordingMode.RECMODE_FM)
             {
                 return 1;
-            } else
+            }
+            else
             {
                 return 4;
             }
-        } else if ((flags > 1900) && (flags < 2100)) /* DD disk */
+        }
+        else if ((flags > 1900) && (flags < 2100)) /* DD disk */
         {
             /* 250 kbps */
             if (mode == ImdOutputProto.RecordingMode.RECMODE_FM)
             {
                 return 2;
-            } else
+            }
+            else
             {
                 return 5;
             }
-        } else
+        }
+        else
         {
             throw new FluxEngineException(
                     "IMD: Can't write IMD files with this speed " + flags + ", and modulation " +
@@ -141,7 +149,8 @@ public class ImdImageWriter extends ImageWriter
             comment = comment + " date: " + LocalDateTime
                     .now()
                     .format(DateTimeFormatter.ofPattern("E MMM d HH:mm:ss yyyy"));
-        } else
+        }
+        else
         {
             comment = "IMD " + comment;
         }
@@ -177,7 +186,8 @@ public class ImdImageWriter extends ImageWriter
                             track,
                             head);
                     break;
-                } else
+                }
+                else
                 {
                     /* Get the header information */
                     numBytes = sector.data.size();
@@ -190,7 +200,8 @@ public class ImdImageWriter extends ImageWriter
                     if (sector.clockNs > 0)
                     {
                         RATE = 1000000.0 / sector.clockNs;
-                    } else
+                    }
+                    else
                     {
                         switch (dataRate)
                         {
@@ -216,7 +227,8 @@ public class ImdImageWriter extends ImageWriter
                     if (s == null)
                     {
                         break;
-                    } else
+                    }
+                    else
                     {
                         numSectorsInTrack++;
                     }
@@ -229,7 +241,8 @@ public class ImdImageWriter extends ImageWriter
                     if (s == null)
                     {
                         break;
-                    } else
+                    }
+                    else
                     {
                         sectorSkew = sectorSkew + (char) ((i + sectorIdBase) + '0');
                         if (s.physicalLocation != null &&
@@ -288,7 +301,8 @@ public class ImdImageWriter extends ImageWriter
                     {
                         statusSector = 0;
                         break;
-                    } else
+                    }
+                    else
                     {
                         ByteReader br = s.data.iterator();
                         int j;
@@ -303,7 +317,8 @@ public class ImdImageWriter extends ImageWriter
                             if (bytePrevious == byte0)
                             {
                                 blnCompressable = true;
-                            } else
+                            }
+                            else
                             {
                                 blnCompressable = false;
                                 break;
@@ -319,7 +334,8 @@ public class ImdImageWriter extends ImageWriter
                                 if (blnCompressable)
                                 {
                                     statusSector = 2;
-                                } else
+                                }
+                                else
                                 {
                                     statusSector = 1;
                                 }
@@ -341,7 +357,8 @@ public class ImdImageWriter extends ImageWriter
                         {
                             bw.write8(byte0);
                             blnCompressable = false;
-                        } else
+                        }
+                        else
                         {
                             bw.write(s.data);
                         }

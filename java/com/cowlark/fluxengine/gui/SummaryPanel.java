@@ -20,6 +20,7 @@ import sprouts.Viewable;
 import swingtree.UI.HorizontalAlignment;
 import swingtree.UI.VerticalAlignment;
 import swingtree.UIForPanel;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
@@ -74,10 +75,10 @@ public class SummaryPanel extends JPanel
         Disk disk = model.getDisk().get();
         DriveActivity driveActivity = model.getDriveActivity().get();
         for (int head = currentLayout.minPhysicalHead; head <= currentLayout.maxPhysicalHead;
-             head++)
+                head++)
         {
             for (int cylinder = currentLayout.minPhysicalCylinder;
-                 cylinder <= currentLayout.maxPhysicalCylinder; cylinder++)
+                    cylinder <= currentLayout.maxPhysicalCylinder; cylinder++)
             {
                 SummaryButton button = physicalTrackButtons.get(new CylinderHead(cylinder, head));
                 if (button == null)
@@ -185,7 +186,7 @@ public class SummaryPanel extends JPanel
     {
         ui = ui.add(label("").withFontSize(smallFont));
         for (int cylinder = currentLayout.minPhysicalCylinder;
-             cylinder <= currentLayout.maxPhysicalCylinder; cylinder++)
+                cylinder <= currentLayout.maxPhysicalCylinder; cylinder++)
             ui = ui.add(label(String.format("c%d", cylinder))
                     .withHorizontalAlignment(HorizontalAlignment.CENTER)
                     .withVerticalAlignment(verticalAlignment)
@@ -208,7 +209,7 @@ public class SummaryPanel extends JPanel
                     .withHorizontalAlignment(HorizontalAlignment.CENTER));
 
             for (int cylinder = currentLayout.minPhysicalCylinder;
-                 cylinder <= currentLayout.maxPhysicalCylinder; )
+                    cylinder <= currentLayout.maxPhysicalCylinder; )
             {
                 ButtonAndSpan result = builder.create(cylinder, head);
                 ui = ui.add(
@@ -278,7 +279,8 @@ public class SummaryPanel extends JPanel
             else
                 result.colour = StatusColour.MISSING.getColour();
 
-        } else
+        }
+        else
         {
             long sectors = disk.image
                     .stream()
@@ -400,7 +402,8 @@ public class SummaryPanel extends JPanel
                         int x = (getWidth() - metrics.stringWidth(analysis.label)) / 2;
                         int y = (getHeight() - metrics.getHeight()) / 2 + metrics.getAscent();
                         g2.drawString(analysis.label, x, y);
-                    } finally
+                    }
+                    finally
                     {
                         g2.dispose();
                     }

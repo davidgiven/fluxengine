@@ -13,6 +13,7 @@ import com.cowlark.fluxengine.encoders.Encoder;
 import com.cowlark.fluxengine.external.Crc;
 import com.cowlark.fluxengine.external.FmMfm;
 import com.cowlark.fluxengine.tids990.Tids990EncoderProto;
+
 import java.util.List;
 
 /**

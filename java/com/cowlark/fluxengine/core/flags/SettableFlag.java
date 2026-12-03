@@ -2,6 +2,7 @@ package com.cowlark.fluxengine.core.flags;
 
 import lombok.Builder;
 import lombok.Singular;
+
 import java.util.List;
 
 public class SettableFlag extends Flag

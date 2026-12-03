@@ -46,6 +46,7 @@ import org.indunet.fastproto.FastProto;
 import org.slf4j.LoggerFactory;
 import org.usb4java.DeviceHandle;
 import org.usb4java.LibUsb;
+
 import java.nio.ByteBuffer;
 import java.nio.IntBuffer;
 
@@ -127,7 +128,8 @@ class FluxEngineUsbDevice extends UsbDevice
                 throw new FluxEngineException(String.format(
                         "your FluxEngine firmware is at version %d but the client is for version " +
                                 "%d; please upgrade", version, FLUXENGINE_PROTOCOL_VERSION));
-        } catch (RuntimeException e)
+        }
+        catch (RuntimeException e)
         {
             try
             {
@@ -145,7 +147,8 @@ class FluxEngineUsbDevice extends UsbDevice
                 if (handleOpened)
                     LibUsb.close(handle);
                 closed = true;
-            } catch (RuntimeException suppressed)
+            }
+            catch (RuntimeException suppressed)
             {
                 e.addSuppressed(suppressed);
             }
@@ -201,7 +204,8 @@ class FluxEngineUsbDevice extends UsbDevice
             {
                 logger.atDebug().log("releaseInterface failed: {}", LibUsb.errorName(rc));
             }
-        } finally
+        }
+        finally
         {
             LibUsb.close(handle);
         }
@@ -481,7 +485,8 @@ class FluxEngineUsbDevice extends UsbDevice
 
                 awaitReply(F_FRAME_READ_REPLY);
                 return buffer;
-            } catch (UsbUnderrunException e)
+            }
+            catch (UsbUnderrunException e)
             {
                 logger.atInfo().log("USB underrun, retrying");
             }
@@ -514,7 +519,8 @@ class FluxEngineUsbDevice extends UsbDevice
 
                 awaitReply(F_FRAME_WRITE_REPLY);
                 return;
-            } catch (UsbUnderrunException e)
+            }
+            catch (UsbUnderrunException e)
             {
                 logger.atInfo().log("USB underrun, retrying");
             }

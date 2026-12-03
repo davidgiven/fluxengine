@@ -11,6 +11,7 @@ import com.cowlark.fluxengine.data.LogicalTrackLayout;
 import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.encoders.Encoder;
 import com.cowlark.fluxengine.external.Crc;
+
 import java.util.List;
 
 /**
@@ -99,7 +100,8 @@ public class Commodore64Encoder extends Encoder
             {
                 output[4 - i] = (loGcr & 1) != 0;
                 loGcr >>= 1;
-            } else
+            }
+            else
             {
                 output[i + b] = (hiGcr & 1) != 0;
                 hiGcr >>= 1;
@@ -126,7 +128,8 @@ public class Commodore64Encoder extends Encoder
             br.seek(162); /* goto position of the first Disk ID Byte */
             formatByte1 = br.read8();
             formatByte2 = br.read8();
-        } else
+        }
+        else
         {
             formatByte1 = formatByte2 = 0;
         }

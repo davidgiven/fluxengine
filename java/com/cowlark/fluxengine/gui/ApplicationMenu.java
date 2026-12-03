@@ -7,6 +7,7 @@ import static swingtree.UIFactoryMethods.separator;
 
 import swingtree.UI;
 import swingtree.UIForMenuItem;
+
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JMenuItem;
@@ -82,7 +83,8 @@ public class ApplicationMenu
             applicationClass
                     .getMethod("setAboutHandler", aboutHandlerClass)
                     .invoke(application, handler);
-        } catch (ReflectiveOperationException e)
+        }
+        catch (ReflectiveOperationException e)
         {
             /* The Mac integration isn't available; ignore. */
         }

@@ -1,7 +1,6 @@
 package com.cowlark.fluxengine.fluxsource;
 
 import static com.google.common.truth.Truth.assertThat;
-
 import static org.junit.Assert.assertThrows;
 
 import com.cowlark.fluxengine.config.ConfigBuilder;

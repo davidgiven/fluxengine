@@ -7,6 +7,7 @@ import com.cowlark.fluxengine.data.Track;
 import com.google.common.collect.ImmutableList;
 import io.reactivex.rxjava3.disposables.Disposable;
 import swingtree.UI.HorizontalAlignment;
+
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.Scrollable;

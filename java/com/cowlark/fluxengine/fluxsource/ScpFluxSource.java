@@ -13,6 +13,7 @@ import com.cowlark.fluxengine.data.Fluxmap;
 import com.cowlark.fluxengine.data.Locations;
 import com.cowlark.fluxengine.external.DriveType;
 import com.cowlark.fluxengine.external.Scp;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -89,7 +90,8 @@ public class ScpFluxSource extends TrivialFluxSource
         try
         {
             return new Bytes(Files.readAllBytes(Path.of(filename)));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException(
                     "cannot open input file '" + filename + "': " + e.getMessage());
@@ -148,7 +150,8 @@ public class ScpFluxSource extends TrivialFluxSource
                     fluxmap.appendInterval((int) ((interval + pending) * resolution / NS_PER_TICK));
                     fluxmap.appendPulse();
                     pending = 0;
-                } else
+                }
+                else
                     pending += 0x10000;
             }
         }

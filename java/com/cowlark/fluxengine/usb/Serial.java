@@ -9,6 +9,7 @@ import com.cowlark.fluxengine.core.FluxEngineException;
 import com.fazecast.jSerialComm.SerialPort;
 import com.google.common.util.concurrent.Uninterruptibles;
 import org.slf4j.LoggerFactory;
+
 import java.time.Duration;
 
 /**

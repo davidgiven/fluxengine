@@ -5,6 +5,7 @@ import com.cowlark.fluxengine.core.Logger;
 import com.cowlark.fluxengine.usb.UsbFinder.CandidateDevice;
 import lombok.SneakyThrows;
 import org.slf4j.LoggerFactory;
+
 import java.util.function.Consumer;
 
 /**
@@ -40,7 +41,8 @@ public class UsbFactory implements AutoCloseable
                     device = createConnection();
                 cb.accept(device);
                 return;
-            } catch (RetryableUsbException e)
+            }
+            catch (RetryableUsbException e)
             {
                 logger.atWarn().setCause(e).log("USB threw a retryable error");
                 if (device != null)

@@ -8,6 +8,7 @@ import com.cowlark.fluxengine.data.Sector;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.apache.commons.csv.QuoteMode;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -112,7 +113,8 @@ public abstract class ImageWriter implements AutoCloseable
                         sector.data.size(),
                         Sector.statusToString(sector.status));
             }
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open CSV report file");
         }
@@ -151,7 +153,8 @@ public abstract class ImageWriter implements AutoCloseable
                     {
                         System.out.print('X');
                         missingSectors++;
-                    } else
+                    }
+                    else
                     {
                         switch (sector.status)
                         {

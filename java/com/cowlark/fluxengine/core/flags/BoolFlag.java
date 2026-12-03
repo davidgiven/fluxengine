@@ -3,6 +3,7 @@ package com.cowlark.fluxengine.core.flags;
 import com.cowlark.fluxengine.core.FluxEngineException;
 import lombok.Builder;
 import lombok.Singular;
+
 import java.util.List;
 import java.util.function.Consumer;
 

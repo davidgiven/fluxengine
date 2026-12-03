@@ -15,6 +15,7 @@ import com.cowlark.fluxengine.imagereader.ImageReader;
 import com.cowlark.fluxengine.usb.UsbFinder;
 import com.google.common.collect.ImmutableList;
 import lombok.SneakyThrows;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -99,7 +100,8 @@ public class ConfigBuilder
         try
         {
             contents = Files.readAllBytes(Path.of(name));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new ConfigException("Cannot open '" + name + "': " + e.getMessage());
         }
@@ -108,7 +110,8 @@ public class ConfigBuilder
         try
         {
             proto.mergeFrom(Formats.parse(contents));
-        } catch (FluxEngineException e)
+        }
+        catch (FluxEngineException e)
         {
             throw new ConfigException(
                     "couldn't load external config '" + name + "': " + e.getMessage());
@@ -147,7 +150,8 @@ public class ConfigBuilder
                  * over what's in the image. */
                 proto = extraConfig.toBuilder().mergeFrom(proto.build());
             }
-        } catch (FluxEngineException e)
+        }
+        catch (FluxEngineException e)
         {
             /* File not found --- ignore. */
         }
@@ -304,7 +308,8 @@ public class ConfigBuilder
         {
             get(path);
             return true;
-        } catch (ConfigException e)
+        }
+        catch (ConfigException e)
         {
             return false;
         }
@@ -406,7 +411,8 @@ public class ConfigBuilder
             try
             {
                 applyOptionOrSet(key, value);
-            } catch (ConfigException e)
+            }
+            catch (ConfigException e)
             {
                 if (e.getMessage() != null && e.getMessage().startsWith("parse error at line"))
                     throw e;
@@ -456,7 +462,8 @@ public class ConfigBuilder
                 String value = ProtoPath.get(proto, req.getKey());
                 for (String requiredValue : req.getValueList())
                     matched |= requiredValue.equals(value);
-            } catch (ProtoPathNotFoundException e)
+            }
+            catch (ProtoPathNotFoundException e)
             {
                 /* This field isn't available, therefore it cannot match. */
             }

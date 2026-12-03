@@ -13,6 +13,7 @@ import com.cowlark.fluxengine.encoders.Encoder;
 import com.cowlark.fluxengine.external.Crc;
 import com.cowlark.fluxengine.external.FmMfm;
 import com.cowlark.fluxengine.tartu.TartuEncoderProto;
+
 import java.util.List;
 
 /**

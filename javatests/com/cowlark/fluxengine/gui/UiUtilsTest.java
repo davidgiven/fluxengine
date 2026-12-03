@@ -12,6 +12,7 @@ import org.junit.runners.JUnit4;
 import org.mockito.MockedConstruction;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
+
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -156,7 +157,8 @@ public class UiUtilsTest
             SwingUtilities.invokeAndWait(() -> {
             });
             assertThat(Files.readString(output)).isEqualTo("saved contents");
-        } finally
+        }
+        finally
         {
             Files.deleteIfExists(output);
             Files.delete(directory);

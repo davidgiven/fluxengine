@@ -51,7 +51,8 @@ public class MxDecoder extends Decoder
         {
             /* That was the last sector on the disk. */
             return 0;
-        } else
+        }
+        else
         {
             return clock;
         }

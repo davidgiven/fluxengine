@@ -11,6 +11,7 @@ import com.cowlark.fluxengine.external.FluxMagic;
 import com.cowlark.fluxengine.external.TrackFluxProto;
 import com.google.protobuf.ByteString;
 import org.apache.commons.lang3.tuple.Pair;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,7 +40,8 @@ public class Fl2FluxSink extends FluxSink
             Path path = Path.of(filename);
             Files.write(path, new byte[0]);
             Files.delete(path);
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open output file");
         }
@@ -53,7 +55,8 @@ public class Fl2FluxSink extends FluxSink
         try
         {
             Files.write(Path.of(filename), proto.build().toByteArray());
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("unable to write output file '" + filename + "'");
         }

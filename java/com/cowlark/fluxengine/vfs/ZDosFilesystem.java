@@ -13,6 +13,7 @@ import com.cowlark.fluxengine.data.CylinderHead;
 import com.cowlark.fluxengine.data.LogicalTrackLayout;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystemException;
@@ -63,7 +64,8 @@ public class ZDosFilesystem extends Filesystem
             int year = (y >= 69) ? 1900 + y : 2000 + y;
             // Validate and format as %FT%T%z with time 00:00:00+0000
             return String.format("%04d-%02d-%02dT00:00:00+0000", year, m, d);
-        } catch (NumberFormatException e)
+        }
+        catch (NumberFormatException e)
         {
             return zdosTime;
         }

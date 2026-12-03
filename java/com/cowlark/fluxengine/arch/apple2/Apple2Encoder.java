@@ -9,6 +9,7 @@ import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.LogicalTrackLayout;
 import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.encoders.Encoder;
+
 import java.util.List;
 
 /**
@@ -187,7 +188,8 @@ public class Apple2Encoder extends Encoder
                 if (i >= TWOBIT_COUNT)
                 {
                     value = sector.data.getByte(i - TWOBIT_COUNT) >> 2;
-                } else
+                }
+                else
                 {
                     int tmp = sector.data.getByte(i);
                     value = ((tmp & 1) << 1) | ((tmp & 2) >> 1);

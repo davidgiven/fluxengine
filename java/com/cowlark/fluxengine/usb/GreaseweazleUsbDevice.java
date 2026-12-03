@@ -38,6 +38,7 @@ import com.cowlark.fluxengine.core.Bytes;
 import com.cowlark.fluxengine.core.FluxEngineException;
 import com.cowlark.fluxengine.external.GreaseweazleUtils;
 import com.google.common.util.concurrent.Uninterruptibles;
+
 import java.time.Duration;
 
 /**
@@ -79,12 +80,14 @@ class GreaseweazleUsbDevice extends UsbDevice
             doCommand(CMD_SET_BUS_TYPE, config.getUsb().getGreaseweazle().getBusType().getNumber());
             doCommand(CMD_SELECT, config.getDrive().getDrive());
             doCommand(CMD_SET_PIN, 2, config.getDrive().getHighDensity() ? 1 : 0);
-        } catch (RuntimeException e)
+        }
+        catch (RuntimeException e)
         {
             try
             {
                 serial.close();
-            } catch (RuntimeException suppressed)
+            }
+            catch (RuntimeException suppressed)
             {
                 e.addSuppressed(suppressed);
             }
@@ -261,7 +264,8 @@ class GreaseweazleUsbDevice extends UsbDevice
                     default:
                         throw new FluxEngineException("bad opcode in Greaseweazle stream");
                 }
-            } else
+            }
+            else
             {
                 if (b < 250)
                     ticksGw += b;

@@ -20,6 +20,7 @@ import com.cowlark.fluxengine.data.FluxmapReader;
 import com.cowlark.fluxengine.decoders.DecoderProto;
 import com.cowlark.fluxengine.external.DriveType;
 import com.cowlark.fluxengine.external.Scp;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -193,7 +194,8 @@ public class ScpFluxSink extends FluxSink
         try
         {
             Files.write(Path.of(filename), out.toByteArray());
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open output file");
         }

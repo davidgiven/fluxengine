@@ -7,6 +7,7 @@ import org.exbin.bined.CodeCharactersCase;
 import org.exbin.bined.swing.basic.CodeArea;
 import sprouts.From;
 import sprouts.Viewable;
+
 import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.border.LineBorder;

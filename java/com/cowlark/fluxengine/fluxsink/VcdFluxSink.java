@@ -8,6 +8,7 @@ import com.cowlark.fluxengine.core.FluxEngineException;
 import com.cowlark.fluxengine.data.Fluxmap;
 import com.cowlark.fluxengine.data.FluxmapReader;
 import com.cowlark.fluxengine.decoders.DecoderProto;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -31,7 +32,8 @@ public class VcdFluxSink extends FluxSink
         try
         {
             Files.createDirectories(Path.of(directory));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot create directory '" + directory + "'");
         }
@@ -78,7 +80,8 @@ public class VcdFluxSink extends FluxSink
         try
         {
             Files.write(Path.of(filename), sb.toString().getBytes());
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open output file");
         }

@@ -8,6 +8,7 @@ import org.fife.ui.rsyntaxtextarea.modes.MarkdownTokenMaker;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import javax.swing.text.Segment;
 
 @RunWith(JUnit4.class)

@@ -7,6 +7,7 @@ import com.cowlark.fluxengine.config.ConfigProto;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import java.io.FileNotFoundException;
 
 @RunWith(JUnit4.class)

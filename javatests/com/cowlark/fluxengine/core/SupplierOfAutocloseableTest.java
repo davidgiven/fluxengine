@@ -6,6 +6,7 @@ import static org.junit.Assert.assertThrows;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import java.util.concurrent.atomic.AtomicInteger;
 
 @RunWith(JUnit4.class)
@@ -72,7 +73,8 @@ public class SupplierOfAutocloseableTest
         try
         {
             supplier.close();
-        } catch (Exception e)
+        }
+        catch (Exception e)
         {
             throw new AssertionError("close should not throw", e);
         }
@@ -89,7 +91,8 @@ public class SupplierOfAutocloseableTest
         try
         {
             supplier.close();
-        } catch (Exception e)
+        }
+        catch (Exception e)
         {
             throw new AssertionError("close should not throw", e);
         }
@@ -109,7 +112,8 @@ public class SupplierOfAutocloseableTest
         {
             supplier.close();
             supplier.close();
-        } catch (Exception e)
+        }
+        catch (Exception e)
         {
             throw new AssertionError("close should not throw", e);
         }

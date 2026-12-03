@@ -6,6 +6,7 @@ import com.cowlark.fluxengine.config.OptionProto;
 import com.google.protobuf.Descriptors.FieldDescriptor;
 import com.google.protobuf.Message;
 import org.protowire.pxf.Pxf;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -29,7 +30,8 @@ public final class LintPxf
             {
                 Pxf.unmarshal(Files.readAllBytes(Path.of(filename)), builder);
                 valid &= check(builder.build(), filename);
-            } catch (Exception e)
+            }
+            catch (Exception e)
             {
                 System.err.printf("%s: cannot validate PXF: %s%n", filename, e.getMessage());
                 valid = false;
@@ -72,7 +74,8 @@ public final class LintPxf
                 for (int index = 0; index < children.size(); index++)
                     valid &=
                             check((Message) children.get(index), childLocation + "[" + index + "]");
-            } else
+            }
+            else
                 valid &= check((Message) entry.getValue(), childLocation);
         }
         return valid;

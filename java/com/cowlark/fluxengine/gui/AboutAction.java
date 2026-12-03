@@ -1,6 +1,7 @@
 package com.cowlark.fluxengine.gui;
 
 import com.cowlark.fluxengine.core.Version;
+
 import javax.swing.AbstractAction;
 import javax.swing.JOptionPane;
 import java.awt.event.ActionEvent;

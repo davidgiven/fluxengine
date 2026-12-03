@@ -22,6 +22,7 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 import sprouts.Var;
+
 import javax.swing.SwingUtilities;
 import javax.swing.TransferHandler;
 import javax.swing.tree.TreePath;
@@ -85,10 +86,12 @@ public class FilesystemPanelHeadlessTest
                 try
                 {
                     capturedExecutor.run(fakeFs, error -> filesystemError.set((Exception) error));
-                } catch (EmergencyStopException e)
+                }
+                catch (EmergencyStopException e)
                 {
                     /* Stopping the session unwinds the filesystem operation. */
-                } finally
+                }
+                finally
                 {
                     onFilesystemExit.run();
                 }
@@ -238,7 +241,8 @@ public class FilesystemPanelHeadlessTest
             try
             {
                 transferred.complete((List<?>) clipboard.getData(DataFlavor.javaFileListFlavor));
-            } catch (Exception e)
+            }
+            catch (Exception e)
             {
                 transferred.completeExceptionally(e);
             }

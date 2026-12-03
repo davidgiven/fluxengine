@@ -5,6 +5,7 @@ import com.cowlark.fluxengine.core.FluxEngineException;
 import com.cowlark.fluxengine.core.Logger;
 import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -38,7 +39,8 @@ public class D64ImageReader extends ImageReader
         try
         {
             data = new Bytes(Files.readAllBytes(Path.of(config.getFilename())));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open input file");
         }
@@ -65,7 +67,8 @@ public class D64ImageReader extends ImageReader
                         sector.status = Sector.Status.OK;
                         sector.data = data.slice(offset, 256);
                         offset += 256;
-                    } else
+                    }
+                    else
                     { /* no more data in input file. Write sectors with status:
                      * DATA_MISSING */
                         sector.status = Sector.Status.DATA_MISSING;

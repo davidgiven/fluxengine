@@ -58,7 +58,8 @@ public class FluxDecoder
         {
             leadingZeroes--;
             return false;
-        } else if (leadingZeroes == 0)
+        }
+        else if (leadingZeroes == 0)
         {
             leadingZeroes--;
             return true;
@@ -85,7 +86,8 @@ public class FluxDecoder
             /* In sync: adjust base clock */
 
             clockNs += fluxNs * pllAdjust;
-        } else
+        }
+        else
         {
             /* Out of sync: adjust the base clock back towards the centre */
 

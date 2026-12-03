@@ -2,6 +2,7 @@ package com.cowlark.fluxengine.data;
 
 import com.cowlark.fluxengine.core.FluxEngineException;
 import com.google.common.collect.ImmutableList;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -136,7 +137,8 @@ public class Locations
             try
             {
                 return Integer.parseInt(s.substring(start, pos));
-            } catch (NumberFormatException e)
+            }
+            catch (NumberFormatException e)
             {
                 throw error("number out of range at '" + start + "'");
             }

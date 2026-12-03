@@ -3,6 +3,7 @@ package com.cowlark.fluxengine.config;
 import com.google.protobuf.Descriptors.EnumValueDescriptor;
 import com.google.protobuf.Descriptors.FieldDescriptor;
 import com.google.protobuf.Message;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -64,7 +65,8 @@ public class ProtoPath
                 elementBuilder = ((Message) builder.getRepeatedField(field, index)).toBuilder();
             else
                 elementBuilder = builder.newBuilderForField(field);
-        } else
+        }
+        else
         {
             if (component.index() >= 0)
                 throw new ProtoPathNotFoundException("config field '" + component.name() +
@@ -94,7 +96,8 @@ public class ProtoPath
                 throw new ProtoPathNotFoundException(
                         "could not find config field '" + field.getName() + "'");
             value = builder.getRepeatedField(field, index);
-        } else
+        }
+        else
         {
             if (component.index() >= 0)
                 throw new ProtoPathNotFoundException("config field '" + component.name() +
@@ -165,7 +168,8 @@ public class ProtoPath
             Message.Builder elementBuilder = element.toBuilder();
             setRecursive(elementBuilder, path, pos + 1, value, originalPath);
             builder.setRepeatedField(field, index, elementBuilder.build());
-        } else
+        }
+        else
         {
             if (component.index() >= 0)
                 throw new ProtoPathNotFoundException("config field '" + component.name() +
@@ -197,7 +201,8 @@ public class ProtoPath
             int index = requireIndex(component, field);
             extendScalarTo(builder, field, index);
             builder.setRepeatedField(field, index, coerced);
-        } else
+        }
+        else
         {
             if (component.index() >= 0)
                 throw new ProtoPathNotFoundException("config field '" + component.name() +
@@ -306,7 +311,8 @@ public class ProtoPath
                 default:
                     throw new ConfigException("can't set this config value type");
             }
-        } catch (NumberFormatException e)
+        }
+        catch (NumberFormatException e)
         {
             throw new ConfigException("invalid number '" + value + "'");
         }

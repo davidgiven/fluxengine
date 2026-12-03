@@ -1,6 +1,7 @@
 package com.cowlark.fluxengine.core;
 
 import com.cowlark.fluxengine.core.LogMessage.StringMessage;
+
 import java.util.function.Consumer;
 
 /**

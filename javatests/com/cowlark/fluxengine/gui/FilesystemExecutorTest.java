@@ -9,6 +9,7 @@ import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
@@ -33,10 +34,12 @@ public class FilesystemExecutorTest
             {
                 executor.run(filesystem, errors::add);
                 finished.complete(null);
-            } catch (EmergencyStopException e)
+            }
+            catch (EmergencyStopException e)
             {
                 finished.complete(null);
-            } catch (Throwable e)
+            }
+            catch (Throwable e)
             {
                 finished.completeExceptionally(e);
             }

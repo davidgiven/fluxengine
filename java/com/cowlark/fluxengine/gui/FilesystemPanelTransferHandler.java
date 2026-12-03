@@ -10,6 +10,7 @@ import com.cowlark.fluxengine.vfs.VfsPath;
 import com.google.common.collect.ImmutableList;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import javax.swing.JComponent;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
@@ -139,7 +140,8 @@ class FilesystemPanelTransferHandler extends TransferHandler
             /* Queue the same import operation used by the file chooser. */
             filesystemPanel.putFiles(parentPath, snapshot);
             return true;
-        } catch (UnsupportedFlavorException | IOException e)
+        }
+        catch (UnsupportedFlavorException | IOException e)
         {
             logger.warn("Cannot import dropped files", e);
             return false;
@@ -221,7 +223,8 @@ class FilesystemPanelTransferHandler extends TransferHandler
             try
             {
                 return result.join();
-            } catch (CompletionException e)
+            }
+            catch (CompletionException e)
             {
                 logger.warn("Cannot extract dragged files", e.getCause());
                 throw new IOException("Cannot extract files", e.getCause());

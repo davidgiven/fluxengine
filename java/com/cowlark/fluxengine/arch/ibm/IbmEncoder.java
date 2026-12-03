@@ -14,6 +14,7 @@ import com.cowlark.fluxengine.external.Crc;
 import com.cowlark.fluxengine.external.FmMfm;
 import com.cowlark.fluxengine.ibm.IbmEncoderProto;
 import com.cowlark.fluxengine.ibm.IbmEncoderProto.Encoding;
+
 import java.util.List;
 
 /**
