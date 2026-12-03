@@ -12,6 +12,7 @@ import org.rob_smallshire.oaknut.dfs.DfsFormat;
 import org.rob_smallshire.oaknut.dfs.DfsReadOnlyException;
 import org.rob_smallshire.oaknut.file.Access;
 import org.rob_smallshire.oaknut.file.AcornMeta;
+
 import java.io.IOException;
 import java.nio.file.AccessDeniedException;
 import java.nio.file.FileAlreadyExistsException;
@@ -117,7 +118,8 @@ public class AcornDfsFilesystem extends Filesystem
         try
         {
             dfs.close();
-        } finally
+        }
+        finally
         {
             dfs = null;
         }
@@ -129,16 +131,20 @@ public class AcornDfsFilesystem extends Filesystem
         {
             mount();
             return operation.run();
-        } catch (DfsFileLockedException | DfsReadOnlyException e)
+        }
+        catch (DfsFileLockedException | DfsReadOnlyException e)
         {
             throw new AccessDeniedException(path.toString(), null, e.getMessage());
-        } catch (FileAlreadyExistsException e)
+        }
+        catch (FileAlreadyExistsException e)
         {
             throw new FileAlreadyExistsException(path.toString(), null, e.getMessage());
-        } catch (NoSuchFileException e)
+        }
+        catch (NoSuchFileException e)
         {
             throw new NoSuchFileException(path.toString(), null, e.getMessage());
-        } catch (IllegalArgumentException e)
+        }
+        catch (IllegalArgumentException e)
         {
             throw new InvalidPathException(path.toString(), e.getMessage());
         }
@@ -154,7 +160,8 @@ public class AcornDfsFilesystem extends Filesystem
             Bytes image = new Bytes(blank.toByteArray());
             dismount();
             blockDevice.putBytes(0, quick ? image.slice(0, 1024) : image);
-        } catch (IllegalArgumentException e)
+        }
+        catch (IllegalArgumentException e)
         {
             throw new InvalidPathException(volumeName, e.getMessage());
         }
@@ -319,7 +326,8 @@ public class AcornDfsFilesystem extends Filesystem
         try
         {
             dismount();
-        } finally
+        }
+        finally
         {
             blockDevice.revert();
         }

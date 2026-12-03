@@ -54,6 +54,7 @@ import sprouts.Vars;
 import sprouts.Viewable;
 import swingtree.ComponentDelegate;
 import swingtree.UI;
+
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import java.awt.event.ActionEvent;
@@ -138,7 +139,8 @@ public class ImageViewModel
             try
             {
                 return parseCustomFormat();
-            } catch (FluxEngineException e)
+            }
+            catch (FluxEngineException e)
             {
                 return ConfigProto.getDefaultInstance();
             }
@@ -157,7 +159,8 @@ public class ImageViewModel
                 return;
             else
                 text = Formats.loadText(selectedFormat.get());
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot read format source: " + e, e);
         }
@@ -180,7 +183,8 @@ public class ImageViewModel
         try
         {
             config = parseCustomFormat();
-        } catch (FluxEngineException e)
+        }
+        catch (FluxEngineException e)
         {
             return;
         }
@@ -495,7 +499,8 @@ public class ImageViewModel
         try
         {
             config = configBuilderSupplier.get().build();
-        } catch (FluxEngineException e)
+        }
+        catch (FluxEngineException e)
         {
             UI.message(String.format("Configuration error: %s", e.getMessage())).showAsError();
             return;
@@ -518,7 +523,8 @@ public class ImageViewModel
         if (selectedFormat.get().equals(CUSTOM_FORMAT))
         {
             builder.mergeConfig(parseCustomFormat());
-        } else
+        }
+        else
             builder.loadConfigFile(selectedFormat.get());
 
         /* Saved choices can outlive renamed or removed format options. */

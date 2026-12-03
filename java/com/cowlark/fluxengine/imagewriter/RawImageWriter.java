@@ -6,6 +6,7 @@ import com.cowlark.fluxengine.data.Geometry;
 import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Record;
 import com.cowlark.fluxengine.data.Sector;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;

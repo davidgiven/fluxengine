@@ -20,6 +20,7 @@ import sprouts.Viewable;
 import swingtree.UI.HorizontalAlignment;
 import swingtree.UI.VerticalAlignment;
 import swingtree.UIForPanel;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
@@ -74,10 +75,10 @@ public class SummaryPanel extends JPanel
         Disk disk = model.getDisk().get();
         DriveActivity driveActivity = model.getDriveActivity().get();
         for (int head = currentLayout.minPhysicalHead; head <= currentLayout.maxPhysicalHead;
-             head++)
+                head++)
         {
             for (int cylinder = currentLayout.minPhysicalCylinder;
-                 cylinder <= currentLayout.maxPhysicalCylinder; cylinder++)
+                    cylinder <= currentLayout.maxPhysicalCylinder; cylinder++)
             {
                 SummaryButton button = physicalTrackButtons.get(new CylinderHead(cylinder, head));
                 if (button == null)
@@ -185,7 +186,7 @@ public class SummaryPanel extends JPanel
     {
         ui = ui.add(label("").withFontSize(smallFont));
         for (int cylinder = currentLayout.minPhysicalCylinder;
-             cylinder <= currentLayout.maxPhysicalCylinder; cylinder++)
+                cylinder <= currentLayout.maxPhysicalCylinder; cylinder++)
             ui = ui.add(label(String.format("c%d", cylinder))
                     .withHorizontalAlignment(HorizontalAlignment.CENTER)
                     .withVerticalAlignment(verticalAlignment)
@@ -208,7 +209,7 @@ public class SummaryPanel extends JPanel
                     .withHorizontalAlignment(HorizontalAlignment.CENTER));
 
             for (int cylinder = currentLayout.minPhysicalCylinder;
-                 cylinder <= currentLayout.maxPhysicalCylinder; )
+                    cylinder <= currentLayout.maxPhysicalCylinder; )
             {
                 ButtonAndSpan result = builder.create(cylinder, head);
                 ui = ui.add(
@@ -246,9 +247,15 @@ public class SummaryPanel extends JPanel
 
         if (disk.tracksByPhysicalLocation.containsKey(pch))
         {
+            /* Count successful reads and the distinct sector IDs they recovered. */
             List<Sector> sectors = disk.sectorsByPhysicalLocation.get(pch);
             int totalSectors = sectors.size();
             int goodSectors = (int) sectors.stream().filter(it -> it.status == Status.OK).count();
+            long uniqueGoodSectors = sectors.stream()
+                    .filter(sector -> sector.status == Status.OK)
+                    .mapToInt(sector -> sector.logicalLocation.sector())
+                    .distinct()
+                    .count();
             int badSectors = totalSectors - goodSectors;
             int wantedSectors = ltl.numSectors;
 
@@ -256,21 +263,24 @@ public class SummaryPanel extends JPanel
                     """
                             %d sectors read
                             %d good sectors
+                            %d unique good sectors
                             %d bad sectors
                             %d sectors required""",
                     totalSectors,
                     goodSectors,
+                    uniqueGoodSectors,
                     badSectors,
                     wantedSectors);
 
-            if (goodSectors == wantedSectors)
+            if (uniqueGoodSectors == wantedSectors)
                 result.colour = StatusColour.OK.getColour();
-            else if (badSectors > 0)
+            else if ((badSectors > 0) || (uniqueGoodSectors > wantedSectors))
                 result.colour = StatusColour.BAD.getColour();
             else
                 result.colour = StatusColour.MISSING.getColour();
 
-        } else
+        }
+        else
         {
             long sectors = disk.image
                     .stream()
@@ -392,7 +402,8 @@ public class SummaryPanel extends JPanel
                         int x = (getWidth() - metrics.stringWidth(analysis.label)) / 2;
                         int y = (getHeight() - metrics.getHeight()) / 2 + metrics.getAscent();
                         g2.drawString(analysis.label, x, y);
-                    } finally
+                    }
+                    finally
                     {
                         g2.dispose();
                     }

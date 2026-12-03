@@ -11,6 +11,7 @@ import com.cowlark.fluxengine.external.FluxFileVersion;
 import com.cowlark.fluxengine.external.TrackFluxProto;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.InvalidProtocolBufferException;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -50,7 +51,8 @@ public class Fl2FluxSource extends FluxSource
         try
         {
             data = new Bytes(Files.readAllBytes(Path.of(filename)));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException(
                     "cannot open input file '" + filename + "': " + e.getMessage());
@@ -67,7 +69,8 @@ public class Fl2FluxSource extends FluxSource
         try
         {
             proto = FluxFileProto.parseFrom(data.toByteArray());
-        } catch (InvalidProtocolBufferException e)
+        }
+        catch (InvalidProtocolBufferException e)
         {
             throw new FluxEngineException("unable to read input file '" + filename + "'");
         }

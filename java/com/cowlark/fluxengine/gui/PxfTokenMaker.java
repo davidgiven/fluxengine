@@ -8,6 +8,7 @@ import org.fife.ui.rsyntaxtextarea.modes.MarkdownTokenMaker;
 import org.protowire.pxf.LexerAccess;
 import org.protowire.pxf.LexerAccess.Lexeme;
 import org.protowire.pxf.TokenKind;
+
 import javax.swing.text.Segment;
 import java.util.HashMap;
 import java.util.Map;
@@ -123,9 +124,11 @@ public class PxfTokenMaker extends AbstractTokenMaker implements TokenTypes
                 {
                     addSpan(line, contentEnd, end, LITERAL_STRING_DOUBLE_QUOTE, offset);
                     embedded = null;
-                } else
+                }
+                else
                     embedded = new MarkdownState(markdownType, indentation);
-            } else
+            }
+            else
             {
                 int type = tokenType(kind, next.token().kind(), raw, lexeme.error());
                 addSpan(line, start, end, type, offset);
@@ -146,7 +149,8 @@ public class PxfTokenMaker extends AbstractTokenMaker implements TokenTypes
              * as paintable. Empty lines need a zero-length token with a valid text span. */
             if (firstToken == null)
                 addToken(line.array, line.offset, line.offset - 1, COMMENT_MULTILINE, startOffset);
-        } else
+        }
+        else
             addNullToken();
         return firstToken;
     }

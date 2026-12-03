@@ -68,7 +68,8 @@ public abstract class Decoder
                 sector.position = before.bytes();
                 sector.dataStartTimeNs = before.getDurationNs();
                 sector.dataEndTimeNs = after.getDurationNs();
-            } else
+            }
+            else
             {
                 /* The data is in a separate record. */
 
@@ -90,7 +91,8 @@ public abstract class Decoder
                     sector.dataStartTimeNs = before.getDurationNs();
                     sector.dataEndTimeNs = after.getDurationNs();
                     pushRecord(before, after);
-                } else
+                }
+                else
                 {
                     fmr.skipToEvent(F_BIT_PULSE);
                     resetFluxDecoder();

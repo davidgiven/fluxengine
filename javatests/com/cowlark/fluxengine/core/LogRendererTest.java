@@ -12,6 +12,7 @@ import com.cowlark.fluxengine.core.LogMessage.ErrorLogMessage;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.util.function.Consumer;

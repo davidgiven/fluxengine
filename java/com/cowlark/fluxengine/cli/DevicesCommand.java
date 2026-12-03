@@ -6,6 +6,7 @@ import com.cowlark.fluxengine.core.flags.FlagGroup;
 import com.cowlark.fluxengine.usb.UsbFinder;
 import com.cowlark.fluxengine.usb.UsbFinder.CandidateDevice;
 import com.google.common.collect.ImmutableList;
+
 import java.util.List;
 
 public class DevicesCommand implements Command
@@ -50,7 +51,8 @@ public class DevicesCommand implements Command
                             nullToEmpty(candidate.serialPort));
                 }
             }
-        } finally
+        }
+        finally
         {
             UsbFinder.freeDevices(candidates);
         }

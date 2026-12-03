@@ -27,6 +27,7 @@ import org.mars.hfsutils.HfsFileHandle;
 import org.mars.hfsutils.HfsVol;
 import org.mars.hfsutils.HfsVolEnt;
 import org.mars.hfsutils.os.HfsOs;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.DirectoryNotEmptyException;
@@ -85,7 +86,8 @@ public class MacHfsFilesystem extends Filesystem
                             Long.toString((ent.totbytes - ent.freebytes) / HFS_BLOCKSZ))
                     .put(FilesystemAttributes.BLOCK_SIZE.name(), "512")
                     .build();
-        } catch (HfsException e)
+        }
+        catch (HfsException e)
         {
             throw mapHfsException(e, VfsPath.of("/"));
         }
@@ -99,7 +101,8 @@ public class MacHfsFilesystem extends Filesystem
         try
         {
             Hfs.hfsFormat(hfsos, mountPath, 0, HFS_MODE_RDWR, volumeName, 0, null);
-        } catch (HfsException e)
+        }
+        catch (HfsException e)
         {
             throw new IOException(e);
         }
@@ -124,7 +127,8 @@ public class MacHfsFilesystem extends Filesystem
                     try
                     {
                         Hfs.hfsReaddir(dir, ent);
-                    } catch (HfsException e)
+                    }
+                    catch (HfsException e)
                     {
                         if (e.errno == HfsException.ENOENT)
                             break;
@@ -137,11 +141,13 @@ public class MacHfsFilesystem extends Filesystem
                 }
 
                 return builder.build();
-            } finally
+            }
+            finally
             {
                 Hfs.hfsClosedir(dir);
             }
-        } catch (HfsException e)
+        }
+        catch (HfsException e)
         {
             throw mapHfsException(e, path);
         }
@@ -167,11 +173,13 @@ public class MacHfsFilesystem extends Filesystem
                 as.data = new Bytes(readFork(fh, FK_DATA, ent.uFile.dsize));
                 as.rsrc = new Bytes(readFork(fh, FK_RSRC, ent.uFile.rsize));
                 return as.render();
-            } finally
+            }
+            finally
             {
                 Hfs.hfsClose(fh);
             }
-        } catch (HfsException e)
+        }
+        catch (HfsException e)
         {
             throw mapHfsException(e, path);
         }
@@ -187,7 +195,8 @@ public class MacHfsFilesystem extends Filesystem
         try
         {
             as.parse(bytes);
-        } catch (AppleSingle.InvalidFileException e)
+        }
+        catch (AppleSingle.InvalidFileException e)
         {
             throw new IOException("you can only write valid AppleSingle encoded files", e);
         }
@@ -195,7 +204,8 @@ public class MacHfsFilesystem extends Filesystem
         try
         {
             Hfs.hfsDelete(volume, hfsPath);
-        } catch (HfsException e)
+        }
+        catch (HfsException e)
         { /* ignore */}
 
         HfsException lastEx = null;
@@ -218,13 +228,15 @@ public class MacHfsFilesystem extends Filesystem
                 {
                     writeFork(fh, FK_DATA, dataFork);
                     writeFork(fh, FK_RSRC, rsrcFork);
-                } finally
+                }
+                finally
                 {
                     Hfs.hfsClose(fh);
                 }
                 lastEx = null;
                 break;
-            } catch (HfsException e)
+            }
+            catch (HfsException e)
             {
                 lastEx = e;
                 if (e.errno == HfsException.EIO && attempt == 0)
@@ -232,7 +244,8 @@ public class MacHfsFilesystem extends Filesystem
                     try
                     {
                         Hfs.hfsFlush(volume);
-                    } catch (HfsException flushEx)
+                    }
+                    catch (HfsException flushEx)
                     {
                         // ignore
                     }
@@ -258,7 +271,8 @@ public class MacHfsFilesystem extends Filesystem
             HfsDirEnt ent = new HfsDirEnt();
             Hfs.hfsStat(volume, pathToHfsPath(path), ent);
             return direntFromHfsEnt(path, ent);
-        } catch (HfsException e)
+        }
+        catch (HfsException e)
         {
             throw mapHfsException(e, path);
         }
@@ -272,7 +286,8 @@ public class MacHfsFilesystem extends Filesystem
         try
         {
             Hfs.hfsMkdir(volume, pathToHfsPath(path));
-        } catch (HfsException e)
+        }
+        catch (HfsException e)
         {
             throw mapHfsException(e, path);
         }
@@ -293,7 +308,8 @@ public class MacHfsFilesystem extends Filesystem
                 Hfs.hfsRmdir(volume, hfsPath);
             else
                 Hfs.hfsDelete(volume, hfsPath);
-        } catch (HfsException e)
+        }
+        catch (HfsException e)
         {
             throw mapHfsException(e, path);
         }
@@ -312,7 +328,8 @@ public class MacHfsFilesystem extends Filesystem
         {
             getDirent(newName);
             throw new FileAlreadyExistsException(newName.toString());
-        } catch (NoSuchFileException e)
+        }
+        catch (NoSuchFileException e)
         {
             // Destination doesn't exist, proceed
         }
@@ -323,7 +340,8 @@ public class MacHfsFilesystem extends Filesystem
         try
         {
             oldEnt = getDirent(oldName);
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             oldEnt = null;
         }
@@ -334,7 +352,8 @@ public class MacHfsFilesystem extends Filesystem
             try
             {
                 flushChanges();
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 // ignore
             }
@@ -353,7 +372,8 @@ public class MacHfsFilesystem extends Filesystem
                     throw new InvalidPathException(
                             newName.toString(),
                             "can't move directory inside itself");
-            } catch (NoSuchFileException e)
+            }
+            catch (NoSuchFileException e)
             {
                 // Old doesn't exist, let HFS handle
             }
@@ -364,7 +384,8 @@ public class MacHfsFilesystem extends Filesystem
             String oldPath = pathToHfsPath(oldName);
             String newPath = pathToHfsPath(newName);
             Hfs.hfsRename(volume, oldPath, newPath);
-        } catch (HfsException e)
+        }
+        catch (HfsException e)
         {
             throw mapHfsException(e, oldName);
         }
@@ -414,7 +435,8 @@ public class MacHfsFilesystem extends Filesystem
         {
             b.setFileType(FileType.IS_DIR);
             attrs.put(FileAttributes.FILE_TYPE.name(), "dir");
-        } else
+        }
+        else
         {
             int appleLen = AppleSingle.OVERHEAD + (int) ent.uFile.dsize + (int) ent.uFile.rsize;
             b.setFileType(FileType.IS_FILE).setLength(appleLen);
@@ -447,10 +469,8 @@ public class MacHfsFilesystem extends Filesystem
             throw new InvalidPathException(path.toString(), msg);
         return switch (e.errno)
         {
-            case HfsException.ENOENT, HfsException.ENOTDIR ->
-                    new NoSuchFileException(path.toString(), null, msg);
-            case HfsException.EEXIST, HfsException.EISDIR ->
-                    new FileAlreadyExistsException(path.toString(), null, msg);
+            case HfsException.ENOENT, HfsException.ENOTDIR -> new NoSuchFileException(path.toString(), null, msg);
+            case HfsException.EEXIST, HfsException.EISDIR -> new FileAlreadyExistsException(path.toString(), null, msg);
             case HfsException.ENOTEMPTY -> new DirectoryNotEmptyException(path.toString());
             default -> new IOException(msg, e);
         };
@@ -463,7 +483,8 @@ public class MacHfsFilesystem extends Filesystem
         try
         {
             volume = Hfs.hfsMount(hfsos, mountPath, 0, HFS_MODE_RDWR);
-        } catch (HfsException e)
+        }
+        catch (HfsException e)
         {
             throw mapHfsException(e, VfsPath.of("/"));
         }
@@ -477,7 +498,8 @@ public class MacHfsFilesystem extends Filesystem
             {
                 Hfs.hfsFlush(volume);
                 Hfs.hfsUmount(volume);
-            } catch (HfsException e)
+            }
+            catch (HfsException e)
             {
                 throw mapHfsException(e, VfsPath.of("/"));
             }

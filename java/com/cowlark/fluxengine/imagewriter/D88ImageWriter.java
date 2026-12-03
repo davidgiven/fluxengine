@@ -6,6 +6,7 @@ import com.cowlark.fluxengine.core.Logger;
 import com.cowlark.fluxengine.data.Geometry;
 import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -49,7 +50,8 @@ public class D88ImageWriter extends ImageWriter
         if (geometry.numCylinders > 42)
         {
             headerWriter.write8(0x20); /* 2HD */
-        } else
+        }
+        else
         {
             headerWriter.write8(0x00); /* 2D */
         }
@@ -91,7 +93,8 @@ public class D88ImageWriter extends ImageWriter
                 if (sector.status == Sector.Status.BAD_CHECKSUM)
                 {
                     sectorWriter.write8(0xB0);
-                } else
+                }
+                else
                 {
                     sectorWriter.write8(0x00);
                 }

@@ -7,6 +7,7 @@ import org.fife.ui.rsyntaxtextarea.parser.DefaultParserNotice;
 import org.fife.ui.rsyntaxtextarea.parser.ParseResult;
 import org.protowire.pxf.Parser;
 import org.protowire.pxf.PxfException;
+
 import javax.swing.text.BadLocationException;
 import java.nio.charset.StandardCharsets;
 
@@ -44,7 +45,8 @@ public final class PxfParser extends AbstractParser
         try
         {
             text = document.getText(0, document.getLength());
-        } catch (BadLocationException e)
+        }
+        catch (BadLocationException e)
         {
             throw new IllegalStateException("Cannot read PXF document", e);
         }

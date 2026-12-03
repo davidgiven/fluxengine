@@ -6,6 +6,7 @@ import com.cowlark.fluxengine.core.Logger;
 import org.junit.rules.TestRule;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
+
 import java.util.function.Consumer;
 
 /**
@@ -31,7 +32,8 @@ public final class LoggerRule implements TestRule
                 try
                 {
                     base.evaluate();
-                } finally
+                }
+                finally
                 {
                     Logger.setLogger(oldLogger);
                 }

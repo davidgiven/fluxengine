@@ -58,7 +58,7 @@ encoder {
                 gap0 = 54
                 gap2 = 22
                 gap3 = 54
-                use_fm = false
+                encoding = MFM
                 idam_byte = 21844
                 dam_byte = 21829
                 gap_fill_byte = 37460
@@ -67,7 +67,7 @@ encoder {
                 track = 0
                 head = 0
 
-                use_fm = true
+                encoding = FM
                 gap0 = 16
                 gap2 = 9
                 gap3 = 16

@@ -8,6 +8,7 @@ import com.cowlark.fluxengine.core.Logger;
 import com.cowlark.fluxengine.data.Geometry;
 import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
+
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -143,13 +144,15 @@ public class DiskCopyImageWriter extends ImageWriter
                 encoding = 3;
             else
                 encoding = 2;
-        } else
+        }
+        else
         {
             if (geometry.numHeads == 2)
             {
                 encoding = 1;
                 format = 0x22;
-            } else
+            }
+            else
             {
                 encoding = 0;
                 format = 0x02;

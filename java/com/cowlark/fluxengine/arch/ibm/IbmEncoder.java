@@ -13,6 +13,8 @@ import com.cowlark.fluxengine.encoders.Encoder;
 import com.cowlark.fluxengine.external.Crc;
 import com.cowlark.fluxengine.external.FmMfm;
 import com.cowlark.fluxengine.ibm.IbmEncoderProto;
+import com.cowlark.fluxengine.ibm.IbmEncoderProto.Encoding;
+
 import java.util.List;
 
 /**
@@ -89,7 +91,7 @@ public class IbmEncoder extends Encoder
 
     private void writeBytes(Bytes bytes, IbmEncoderProto.TrackdataProto trackdata)
     {
-        if (trackdata.getUseFm())
+        if (trackdata.getEncoding() == Encoding.FM)
             FmMfm.encodeFm(bits, cursor, bytes);
         else
             FmMfm.encodeMfm(bits, cursor, bytes, lastBit);
@@ -130,8 +132,9 @@ public class IbmEncoder extends Encoder
         IbmEncoderProto.TrackdataProto trackdata =
                 getEncoderTrackData(ltl.logicalCylinder, ltl.logicalHead);
 
+        boolean fm = trackdata.getEncoding() == Encoding.FM;
         double clockRateNs = trackdata.getTargetClockPeriodUs() * 1000.0;
-        if (!trackdata.getUseFm())
+        if (!fm)
             clockRateNs /= 2.0;
         int bitsPerRevolution =
                 (int) ((trackdata.getTargetRotationalPeriodMs() * 1e6) / clockRateNs);
@@ -156,13 +159,13 @@ public class IbmEncoder extends Encoder
         writeFillerRawBytes(trackdata.getGap0(), gapFill);
         if (trackdata.getEmitIam())
         {
-            writeFillerBytes(trackdata.getUseFm() ? 6 : 12, 0x00, trackdata);
-            if (!trackdata.getUseFm())
+            writeFillerBytes(fm ? 6 : 12, 0x00, trackdata);
+            if (!fm)
             {
                 for (int i = 0; i < 3; i++)
                     writeRawBits(MFM_IAM_SEPARATOR, 16);
             }
-            writeRawBits(trackdata.getUseFm() ? FM_IAM_RECORD : MFM_IAM_RECORD, 16);
+            writeRawBits(fm ? FM_IAM_RECORD : MFM_IAM_RECORD, 16);
             writeFillerRawBytes(trackdata.getGap1(), gapFill);
         }
 
@@ -185,8 +188,8 @@ public class IbmEncoder extends Encoder
                 Bytes header = new Bytes(0);
                 ByteWriter bw = header.writer();
 
-                writeFillerBytes(trackdata.getUseFm() ? 6 : 12, 0x00, trackdata);
-                if (!trackdata.getUseFm())
+                writeFillerBytes(fm ? 6 : 12, 0x00, trackdata);
+                if (!fm)
                 {
                     for (int i = 0; i < 3; i++)
                         bw.write8(MFM_RECORD_SEPARATOR_BYTE);
@@ -201,7 +204,7 @@ public class IbmEncoder extends Encoder
                 bw.writeBe16(crc);
 
                 int conventionalHeaderStart = 0;
-                if (!trackdata.getUseFm())
+                if (!fm)
                 {
                     for (int i = 0; i < 3; i++)
                         writeRawBits(MFM_RECORD_SEPARATOR, 16);
@@ -219,8 +222,8 @@ public class IbmEncoder extends Encoder
                 Bytes data = new Bytes(0);
                 ByteWriter bw = data.writer();
 
-                writeFillerBytes(trackdata.getUseFm() ? 6 : 12, 0x00, trackdata);
-                if (!trackdata.getUseFm())
+                writeFillerBytes(fm ? 6 : 12, 0x00, trackdata);
+                if (!fm)
                 {
                     for (int i = 0; i < 3; i++)
                         bw.write8(MFM_RECORD_SEPARATOR_BYTE);
@@ -233,7 +236,7 @@ public class IbmEncoder extends Encoder
                 bw.writeBe16(crc);
 
                 int conventionalHeaderStart = 0;
-                if (!trackdata.getUseFm())
+                if (!fm)
                 {
                     for (int i = 0; i < 3; i++)
                         writeRawBits(MFM_RECORD_SEPARATOR, 16);

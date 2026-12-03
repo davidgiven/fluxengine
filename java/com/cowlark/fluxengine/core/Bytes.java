@@ -1,6 +1,7 @@
 package com.cowlark.fluxengine.core;
 
 import com.google.common.collect.ImmutableList;
+
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -93,7 +94,8 @@ public final class Bytes implements List<Byte>
         {
             byte[] data = Files.readAllBytes(path);
             return new Bytes(data);
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot write to file " + path + ": " + e.getMessage());
         }
@@ -159,7 +161,8 @@ public final class Bytes implements List<Byte>
         try
         {
             Files.write(path, toByteArray());
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot write to file " + path + ": " + e.getMessage());
         }
@@ -322,10 +325,12 @@ public final class Bytes implements List<Byte>
                 if (n == 0)
                     throw new FluxEngineException("failed to decompress data");
             }
-        } catch (DataFormatException e)
+        }
+        catch (DataFormatException e)
         {
             throw new FluxEngineException("failed to decompress data: " + e.getMessage());
-        } finally
+        }
+        finally
         {
             inflater.end();
         }

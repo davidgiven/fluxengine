@@ -9,6 +9,7 @@ import com.cowlark.fluxengine.data.CylinderHead;
 import com.cowlark.fluxengine.data.Fluxmap;
 import com.cowlark.fluxengine.data.Locations;
 import com.cowlark.fluxengine.external.Catweasel;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -96,7 +97,8 @@ public class CwfFluxSource extends TrivialFluxSource
         try
         {
             return new Bytes(Files.readAllBytes(Path.of(filename)));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException(
                     "cannot open input file '" + filename + "': " + e.getMessage());

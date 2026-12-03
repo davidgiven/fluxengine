@@ -10,6 +10,7 @@ import org.usb4java.Device;
 import org.usb4java.DeviceDescriptor;
 import org.usb4java.DeviceHandle;
 import org.usb4java.LibUsb;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -58,7 +59,8 @@ public final class HackyUsbSerialNumberResolver
         try
         {
             return LibUsb.getStringDescriptor(handle, descriptor.iSerialNumber());
-        } finally
+        }
+        finally
         {
             LibUsb.close(handle);
         }
@@ -122,7 +124,8 @@ public final class HackyUsbSerialNumberResolver
                     }
                     data = new SP_DEVINFO_DATA();
                 }
-            } finally
+            }
+            finally
             {
                 SetupApi.INSTANCE.SetupDiDestroyDeviceInfoList(deviceInfoSet);
             }

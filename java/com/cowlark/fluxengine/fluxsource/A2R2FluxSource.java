@@ -7,6 +7,7 @@ import com.cowlark.fluxengine.core.FluxEngineException;
 import com.cowlark.fluxengine.data.CylinderHead;
 import com.cowlark.fluxengine.data.Locations;
 import com.cowlark.fluxengine.external.DriveType;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -42,7 +43,8 @@ public class A2R2FluxSource extends FluxSource
                 {
                     /* 5.25" with quarter stepping. */
                     driveType = DriveType.DRIVETYPE_APPLE2;
-                } else
+                }
+                else
                 {
                     /* 3.5". */
                     driveType = DriveType.DRIVETYPE_80TRACK;
@@ -92,7 +94,8 @@ public class A2R2FluxSource extends FluxSource
         try
         {
             return new Bytes(Files.readAllBytes(Path.of(filename)));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException(
                     "cannot open input file '" + filename + "': " + e.getMessage());

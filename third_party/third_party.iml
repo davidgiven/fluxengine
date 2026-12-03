@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/javatests" isTestSource="true" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="module-library">
+      <library name="Bazel compile libraries">
+        <CLASSES>
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/com/google/guava/guava/33.4.3-android/processed_guava-33.4.3-android.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/org/protowire/protowire-pxf-runtime/2.0.1/processed_protowire-pxf-runtime-2.0.1.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" scope="TEST">
+      <library name="Bazel test libraries">
+        <CLASSES>
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/com/google/auto/value/auto-value-annotations/1.11.0/processed_auto-value-annotations-1.11.0.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.41.0/processed_error_prone_annotations-2.41.0.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.2/processed_failureaccess-1.0.2.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/processed_listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/com/google/j2objc/j2objc-annotations/3.0.0/processed_j2objc-annotations-3.0.0.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/com/google/truth/truth/1.4.5/processed_truth-1.4.5.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/junit/junit/4.13.2/processed_junit-4.13.2.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/org/checkerframework/checker-qual/3.43.0/processed_checker-qual-3.43.0.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/processed_hamcrest-core-1.3.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/processed_jspecify-1.0.0.jar!/" />
+          <root url="jar://$MODULE_DIR$/../bazel-bin/external/rules_jvm_external++maven+maven/v1/https/repo1.maven.org/maven2/org/ow2/asm/asm/9.8/processed_asm-9.8.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+  </component>
+</module>

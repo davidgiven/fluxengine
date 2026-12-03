@@ -14,6 +14,7 @@ import org.junit.Test;
 import org.junit.rules.TestRule;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
@@ -156,7 +157,8 @@ public class FluxOperationTest
             try
             {
                 Logger.log(new StringMessage("probe"));
-            } catch (IllegalStateException e)
+            }
+            catch (IllegalStateException e)
             {
                 loggerThrows.set(true);
             }
@@ -222,7 +224,8 @@ public class FluxOperationTest
             assertThat(harness.finished.await(5, TimeUnit.SECONDS)).isTrue();
             assertThat(harness.disposed.await(5, TimeUnit.SECONDS)).isTrue();
             assertThat(harness.disposeCount.get()).isEqualTo(1);
-        } finally
+        }
+        finally
         {
             /* Always release the gate so a failed assertion doesn't leave a
              * worker thread blocked. */
@@ -260,7 +263,8 @@ public class FluxOperationTest
             try
             {
                 gate.acquire();
-            } catch (InterruptedException e)
+            }
+            catch (InterruptedException e)
             {
                 throw new RuntimeException(e);
             }

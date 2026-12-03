@@ -1,6 +1,7 @@
 package com.cowlark.fluxengine.fluxsource;
 
 import com.cowlark.fluxengine.core.FluxEngineException;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -20,7 +21,8 @@ public final class A2RFluxSource
         try (InputStream stream = Files.newInputStream(Path.of(config.getFilename())))
         {
             magic = stream.readNBytes(4);
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException(
                     "cannot open input file '" + config.getFilename() + "': " + e.getMessage());

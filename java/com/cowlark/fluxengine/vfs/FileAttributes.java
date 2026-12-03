@@ -22,7 +22,8 @@ public enum FileAttributes
         try
         {
             return FileAttributes.valueOf(attr).getHumanName();
-        } catch (IllegalArgumentException e)
+        }
+        catch (IllegalArgumentException e)
         {
             return attr;
         }

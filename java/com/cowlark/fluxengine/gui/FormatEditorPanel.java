@@ -21,6 +21,7 @@ import sprouts.From;
 import sprouts.Val;
 import sprouts.Viewable;
 import swingtree.UI;
+
 import javax.swing.JLabel;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -126,7 +127,8 @@ public class FormatEditorPanel extends JPanel
                 "/org/fife/ui/rsyntaxtextarea/themes/dark.xml"))
         {
             Theme.load(themeStream).apply(textEditor);
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new UncheckedIOException("Cannot load the format editor's dark theme", e);
         }
@@ -226,7 +228,8 @@ public class FormatEditorPanel extends JPanel
             replaceText(text);
             customDirty = false;
             textEditor.setDirty(false);
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             UiUtils.reportError("Cannot load PXF file").apply(e);
         }
@@ -260,7 +263,8 @@ public class FormatEditorPanel extends JPanel
             if (customSelected.get())
                 customDirty = false;
             textEditor.setDirty(false);
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             UiUtils.reportError("Cannot save PXF file").apply(e);
         }
@@ -321,7 +325,8 @@ public class FormatEditorPanel extends JPanel
         try
         {
             text = custom ? model.getCustomFormatText().get() : Formats.loadText(format);
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new UncheckedIOException("Cannot load format source " + format, e);
         }

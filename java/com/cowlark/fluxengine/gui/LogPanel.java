@@ -10,6 +10,7 @@ import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.disposables.Disposable;
 import sprouts.Vars;
 import sprouts.Viewables;
+
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import java.awt.Font;

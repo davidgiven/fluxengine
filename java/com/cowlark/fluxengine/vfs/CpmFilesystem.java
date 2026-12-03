@@ -17,6 +17,7 @@ import org.indunet.fastproto.FastProto;
 import org.indunet.fastproto.annotation.UInt16ArrayType;
 import org.indunet.fastproto.annotation.UInt8ArrayType;
 import org.indunet.fastproto.annotation.UInt8Type;
+
 import java.io.IOException;
 import java.nio.file.FileSystemException;
 import java.nio.file.InvalidPathException;

@@ -10,6 +10,7 @@ import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.encoders.EncoderProto;
 import com.cowlark.fluxengine.ibm.IbmEncoderProto;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -31,7 +32,8 @@ public class DimImageReader extends ImageReader
         try
         {
             data = new Bytes(Files.readAllBytes(Path.of(config.getFilename())));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open input file");
         }

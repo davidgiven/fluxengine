@@ -10,6 +10,8 @@ import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.external.FormatType;
 import com.cowlark.fluxengine.ibm.IbmEncoderProto;
+import com.cowlark.fluxengine.ibm.IbmEncoderProto.Encoding;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -31,7 +33,8 @@ public class NfdImageReader extends ImageReader
         try
         {
             data = new Bytes(Files.readAllBytes(Path.of(config.getFilename())));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open input file");
         }
@@ -104,11 +107,13 @@ public class NfdImageReader extends ImageReader
                 {
                     currentTrackTrack = cyl;
                     currentTrackHead = head;
-                } else if (currentTrackTrack != cyl)
+                }
+                else if (currentTrackTrack != cyl)
                 {
                     throw new FluxEngineException(
                             "NFD: all sectors in a track must belong to the same track");
-                } else if (currentTrackHead != head)
+                }
+                else if (currentTrackHead != head)
                 {
                     throw new FluxEngineException(
                             "NFD: all sectors in a track must belong to the same head");
@@ -123,7 +128,7 @@ public class NfdImageReader extends ImageReader
                     layoutdata.setTrack(cyl);
                     layoutdata.setSide(head);
                     layoutdata.setSectorSize(sectorSize);
-                    trackdata.setUseFm(mfm == 0);
+                    trackdata.setEncoding(mfm == 0 ? Encoding.FM : Encoding.MFM);
                     if (mfm == 0)
                     {
                         trackdata.setGapFillByte(0xffff);
@@ -136,12 +141,14 @@ public class NfdImageReader extends ImageReader
                         trackdata.setGap0(0x1b);
                         trackdata.setGap2(0x09);
                         trackdata.setGap3(0x1b);
-                    } else if (sectorSize <= 256)
+                    }
+                    else if (sectorSize <= 256)
                     {
                         trackdata.setGap0(0x36);
                         trackdata.setGap3(0x36);
                     }
-                } else if (trackSectorSize != sectorSize)
+                }
+                else if (trackSectorSize != sectorSize)
                 {
                     throw new FluxEngineException(
                             "NFD: multiple sector sizes per track are currently unsupported");

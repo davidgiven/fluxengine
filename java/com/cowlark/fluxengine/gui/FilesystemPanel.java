@@ -42,6 +42,7 @@ import sprouts.Var;
 import sprouts.Viewable;
 import swingtree.ComponentDelegate;
 import swingtree.UI;
+
 import javax.swing.DropMode;
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
@@ -97,7 +98,8 @@ public class FilesystemPanel extends JPanel
                 {
                     everExpanded.add(dir.vfsPath());
                     treeTableModel.requestPopulate(dir);
-                } else if (last instanceof FsNode fsNode)
+                }
+                else if (last instanceof FsNode fsNode)
                 {
                     /* Non-dir nodes are not expandable; no-op. */
                 }

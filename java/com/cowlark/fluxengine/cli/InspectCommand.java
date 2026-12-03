@@ -154,7 +154,8 @@ public class InspectCommand implements Command
                 if (!skipping)
                     System.out.println("...");
                 skipping = true;
-            } else
+            }
+            else
             {
                 skipping = false;
 

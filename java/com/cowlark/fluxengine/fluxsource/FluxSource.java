@@ -3,6 +3,7 @@ package com.cowlark.fluxengine.fluxsource;
 import com.cowlark.fluxengine.config.ConfigProto;
 import com.cowlark.fluxengine.core.FluxEngineException;
 import com.cowlark.fluxengine.usb.UsbFactory;
+
 import java.util.function.Supplier;
 
 /**
@@ -18,8 +19,7 @@ public abstract class FluxSource implements AutoCloseable
             case FLUXTYPE_DRIVE -> new HardwareFluxSource(config, usbFactorySupplier.get());
             case FLUXTYPE_ERASE -> new EraseFluxSource(fluxSourceProto.getErase());
             case FLUXTYPE_KRYOFLUX -> new KryofluxFluxSource(fluxSourceProto.getKryoflux());
-            case FLUXTYPE_TEST_PATTERN ->
-                    new TestPatternFluxSource(fluxSourceProto.getTestPattern());
+            case FLUXTYPE_TEST_PATTERN -> new TestPatternFluxSource(fluxSourceProto.getTestPattern());
             case FLUXTYPE_SCP -> new ScpFluxSource(fluxSourceProto.getScp());
             case FLUXTYPE_A2R -> A2RFluxSource.create(fluxSourceProto.getA2R());
             case FLUXTYPE_CWF -> new CwfFluxSource(fluxSourceProto.getCwf());

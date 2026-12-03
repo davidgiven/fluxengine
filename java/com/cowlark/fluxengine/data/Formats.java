@@ -6,6 +6,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.protobuf.TextFormat;
 import org.protowire.pxf.Pxf;
 import org.protowire.pxf.PxfException;
+
 import java.io.IOException;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
@@ -42,10 +43,12 @@ public final class Formats
             try
             {
                 text = loadText(name);
-            } catch (FileNotFoundException e)
+            }
+            catch (FileNotFoundException e)
             {
                 return null;
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 throw new FluxEngineException("cannot read format resource " + name + ": " + e, e);
             }
@@ -54,7 +57,8 @@ public final class Formats
             try
             {
                 config = parse(text.getBytes(StandardCharsets.UTF_8));
-            } catch (FluxEngineException e)
+            }
+            catch (FluxEngineException e)
             {
                 throw new FluxEngineException("invalid format data in /" + RESOURCE_DIR + "/" +
                         name + RESOURCE_SUFFIX + ": " + e, e);
@@ -93,7 +97,8 @@ public final class Formats
         {
             Pxf.unmarshal(data, builder);
             return builder.build();
-        } catch (PxfException pxfException)
+        }
+        catch (PxfException pxfException)
         {
             /* A failed decode may have modified the builder, so start afresh. */
             builder = ConfigProto.newBuilder();
@@ -101,7 +106,8 @@ public final class Formats
             {
                 TextFormat.merge(new String(data, StandardCharsets.UTF_8), builder);
                 return builder.build();
-            } catch (TextFormat.ParseException textprotoException)
+            }
+            catch (TextFormat.ParseException textprotoException)
             {
                 pxfException.addSuppressed(textprotoException);
                 throw new FluxEngineException(
@@ -120,7 +126,8 @@ public final class Formats
             if (stream == null)
                 throw new FluxEngineException("format resource not found: " + NAMES_RESOURCE);
             contents = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException(
                     "cannot read format resource " + NAMES_RESOURCE + ": " + e);

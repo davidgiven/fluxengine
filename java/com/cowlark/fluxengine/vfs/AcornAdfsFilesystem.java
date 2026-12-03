@@ -17,6 +17,7 @@ import org.rob_smallshire.oaknut.adfs.DiscRecord;
 import org.rob_smallshire.oaknut.discimage.Storage;
 import org.rob_smallshire.oaknut.file.Access;
 import org.rob_smallshire.oaknut.file.AcornMeta;
+
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.AccessDeniedException;
@@ -111,7 +112,8 @@ public class AcornAdfsFilesystem extends Filesystem
         try
         {
             adfs.close();
-        } finally
+        }
+        finally
         {
             adfs = null;
         }
@@ -138,7 +140,8 @@ public class AcornAdfsFilesystem extends Filesystem
         try
         {
             dismount();
-        } finally
+        }
+        finally
         {
             blockDevice.revert();
         }
@@ -171,22 +174,28 @@ public class AcornAdfsFilesystem extends Filesystem
         {
             mount();
             return operation.run();
-        } catch (UncheckedIOException e)
+        }
+        catch (UncheckedIOException e)
         {
             throw e.getCause();
-        } catch (AdfsEntryExistsException e)
+        }
+        catch (AdfsEntryExistsException e)
         {
             throw new FileAlreadyExistsException(path.toString(), null, e.getMessage());
-        } catch (AdfsDirectoryNotEmptyException e)
+        }
+        catch (AdfsDirectoryNotEmptyException e)
         {
             throw new DirectoryNotEmptyException(path.toString());
-        } catch (AdfsFileLockedException | AdfsReadOnlyException e)
+        }
+        catch (AdfsFileLockedException | AdfsReadOnlyException e)
         {
             throw new AccessDeniedException(path.toString(), null, e.getMessage());
-        } catch (AdfsPathException e)
+        }
+        catch (AdfsPathException e)
         {
             throw new NoSuchFileException(path.toString(), null, e.getMessage());
-        } catch (IllegalArgumentException e)
+        }
+        catch (IllegalArgumentException e)
         {
             throw new InvalidPathException(path.toString(), e.getMessage());
         }
@@ -244,7 +253,8 @@ public class AcornAdfsFilesystem extends Filesystem
                         record.bootmap(),
                         record.zones() * record.sectorSize() * 2 + format.directoryFormat.size());
             }
-        } catch (IllegalArgumentException e)
+        }
+        catch (IllegalArgumentException e)
         {
             throw new InvalidPathException(volumeName, e.getMessage());
         }

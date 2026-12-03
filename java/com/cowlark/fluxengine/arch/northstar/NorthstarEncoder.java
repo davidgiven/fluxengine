@@ -12,6 +12,7 @@ import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.encoders.Encoder;
 import com.cowlark.fluxengine.external.FmMfm;
 import com.cowlark.fluxengine.northstar.NorthstarEncoderProto;
+
 import java.util.List;
 
 /**
@@ -97,7 +98,8 @@ public class NorthstarEncoder extends Encoder
             if (doubleDensity)
             {
                 writer.write8(NorthstarDecoder.northstarChecksum(sectorData.slice(2)));
-            } else
+            }
+            else
             {
                 writer.write8(NorthstarDecoder.northstarChecksum(sectorData.slice(1)));
             }
@@ -124,7 +126,8 @@ public class NorthstarEncoder extends Encoder
         if (doubleDensity)
         {
             FmMfm.encodeMfm(bits, cursor, fullSector, lastBit);
-        } else
+        }
+        else
         {
             FmMfm.encodeFm(bits, cursor, fullSector);
         }

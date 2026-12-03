@@ -7,6 +7,7 @@ import com.cowlark.fluxengine.config.ConfigProto;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import java.io.FileNotFoundException;
 
 @RunWith(JUnit4.class)
@@ -46,8 +47,9 @@ public class FormatsTest
     @Test
     public void returnsAllConfigNames()
     {
-        assertThat(Formats.all()).hasSize(39);
+        assertThat(Formats.all()).hasSize(40);
         assertThat(Formats.all()).contains("ibm");
+        assertThat(Formats.all()).contains("flex");
         assertThat(Formats.all()).contains("_global_options");
     }
 

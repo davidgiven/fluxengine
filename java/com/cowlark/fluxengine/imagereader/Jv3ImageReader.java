@@ -5,6 +5,7 @@ import com.cowlark.fluxengine.core.Bytes;
 import com.cowlark.fluxengine.core.FluxEngineException;
 import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -49,7 +50,8 @@ public class Jv3ImageReader extends ImageReader
                 case 3:
                     return 256;
             }
-        } else
+        }
+        else
         {
             switch (flags & JV3_SIZE)
             {
@@ -73,7 +75,8 @@ public class Jv3ImageReader extends ImageReader
         try
         {
             data = new Bytes(Files.readAllBytes(Path.of(config.getFilename())));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open input file");
         }

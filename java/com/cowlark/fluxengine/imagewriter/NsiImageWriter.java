@@ -58,7 +58,8 @@ public class NsiImageWriter extends ImageWriter
                     if (side == 0)
                     { /* Side 0 is from track 0-34 */
                         sectorFileOffset = track * trackSize + sectorId * geometry.sectorSize;
-                    } else
+                    }
+                    else
                     { /* Side 1 is from track 70-35 */
                         sectorFileOffset = (geometry.sectorSize * geometry.numSectors *
                                 geometry.numCylinders) + /* Skip over side 0 */
@@ -85,7 +86,8 @@ public class NsiImageWriter extends ImageWriter
                         mixedDensity = true;
                         bw.write(sector.data.slice(0, 256));
                         bw.pad(256, ' ');
-                    } else
+                    }
+                    else
                     {
                         bw.write(sector.data.slice(0, geometry.sectorSize));
                     }

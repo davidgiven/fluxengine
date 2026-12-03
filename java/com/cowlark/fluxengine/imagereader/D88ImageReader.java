@@ -10,6 +10,8 @@ import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.external.FormatType;
 import com.cowlark.fluxengine.ibm.IbmEncoderProto;
+import com.cowlark.fluxengine.ibm.IbmEncoderProto.Encoding;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -31,7 +33,8 @@ public class D88ImageReader extends ImageReader
         try
         {
             data = new Bytes(Files.readAllBytes(Path.of(config.getFilename())));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open input file");
         }
@@ -66,7 +69,8 @@ public class D88ImageReader extends ImageReader
         {
             extra.getDriveBuilder().setHighDensity(true);
             extra.getLayoutBuilder().setFormatType(FormatType.FORMATTYPE_80TRACK);
-        } else
+        }
+        else
         {
             clockRate = 300;
             extra.getDriveBuilder().setHighDensity(false);
@@ -128,14 +132,16 @@ public class D88ImageReader extends ImageReader
                 if (currentSectorsInTrack == 0xffff)
                 {
                     currentSectorsInTrack = sectorsInTrack;
-                } else if (currentSectorsInTrack != sectorsInTrack)
+                }
+                else if (currentSectorsInTrack != sectorsInTrack)
                 {
                     throw new FluxEngineException("D88: mismatched number of sectors in track");
                 }
                 if (currentTrackTrack < 0)
                 {
                     currentTrackTrack = cyl;
-                } else if (currentTrackTrack != cyl)
+                }
+                else if (currentTrackTrack != cyl)
                 {
                     throw new FluxEngineException(
                             "D88: all sectors in a track must belong to the same track");
@@ -152,7 +158,7 @@ public class D88ImageReader extends ImageReader
 
                     trackdata.setTrack(cyl);
                     trackdata.setHead(head);
-                    trackdata.setUseFm(fm != 0);
+                    trackdata.setEncoding(fm != 0 ? Encoding.FM : Encoding.MFM);
                     if (fm != 0)
                     {
                         trackdata.setGapFillByte(0xffff);
@@ -168,20 +174,23 @@ public class D88ImageReader extends ImageReader
                             trackdata.setGap2(0x14);
                             trackdata.setGap3(0x1b);
                         }
-                    } else
+                    }
+                    else
                     {
                         if (sectorSize <= 128)
                         {
                             trackdata.setGap0(0x1b);
                             trackdata.setGap2(0x09);
                             trackdata.setGap3(0x1b);
-                        } else if (sectorSize <= 256)
+                        }
+                        else if (sectorSize <= 256)
                         {
                             trackdata.setGap0(0x36);
                             trackdata.setGap3(0x36);
                         }
                     }
-                } else if (trackSectorSize != sectorSize)
+                }
+                else if (trackSectorSize != sectorSize)
                 {
                     throw new FluxEngineException(
                             "D88: multiple sector sizes per track are currently unsupported");

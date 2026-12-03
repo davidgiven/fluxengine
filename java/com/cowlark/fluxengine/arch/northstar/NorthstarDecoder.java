@@ -112,7 +112,8 @@ public class NorthstarDecoder extends Decoder
         if ((sectorFoundTimeRaw % 20) < 10)
         {
             sectorFoundTime = (sectorFoundTimeRaw / 20) * 20;
-        } else
+        }
+        else
         {
             sectorFoundTime = ((sectorFoundTimeRaw + 20) / 20) * 20;
         }
@@ -136,7 +137,8 @@ public class NorthstarDecoder extends Decoder
             recordSize = Northstar.NORTHSTAR_ENCODED_SECTOR_SIZE_DD;
             payloadSize = Northstar.NORTHSTAR_PAYLOAD_SIZE_DD;
             headerSize = Northstar.NORTHSTAR_HEADER_SIZE_DD;
-        } else
+        }
+        else
         {
             recordSize = Northstar.NORTHSTAR_ENCODED_SECTOR_SIZE_SD;
             payloadSize = Northstar.NORTHSTAR_PAYLOAD_SIZE_SD;

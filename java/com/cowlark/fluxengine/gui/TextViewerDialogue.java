@@ -5,6 +5,7 @@ import static swingtree.UI.of;
 import static swingtree.UI.scrollPane;
 
 import com.formdev.flatlaf.util.UIScale;
+
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;

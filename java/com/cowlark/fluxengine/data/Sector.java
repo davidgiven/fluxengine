@@ -1,6 +1,7 @@
 package com.cowlark.fluxengine.data;
 
 import com.cowlark.fluxengine.core.Bytes;
+
 import java.util.ArrayList;
 import java.util.List;
 

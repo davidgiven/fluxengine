@@ -14,6 +14,7 @@ import org.exbin.bined.CodeCharactersCase;
 import org.exbin.bined.EditMode;
 import org.exbin.bined.swing.basic.CodeArea;
 import swingtree.UI;
+
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;

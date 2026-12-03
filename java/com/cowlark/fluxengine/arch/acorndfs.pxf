@@ -52,7 +52,7 @@ encoder {
                 target_rotational_period_ms = 166
                 target_clock_period_us = 3.33
                 emit_iam = false
-                use_fm = true
+                encoding = FM
                 gap0 = 16
                 gap2 = 9
                 gap3 = 16

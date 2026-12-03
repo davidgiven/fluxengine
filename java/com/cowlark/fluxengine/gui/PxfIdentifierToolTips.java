@@ -7,6 +7,7 @@ import com.google.protobuf.Descriptors.Descriptor;
 import com.google.protobuf.Descriptors.EnumValueDescriptor;
 import com.google.protobuf.Descriptors.FieldDescriptor;
 import org.protowire.pxf.Ast;
+
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
@@ -46,7 +47,8 @@ final class PxfIdentifierToolTips
                     if (tooltip != null)
                         return tooltip;
                 }
-            } else if (entry instanceof Ast.Assignment assignment)
+            }
+            else if (entry instanceof Ast.Assignment assignment)
             {
                 String tooltip = key(
                         assignment.key(),

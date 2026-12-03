@@ -11,6 +11,7 @@ import com.cowlark.fluxengine.decoders.Decoder;
 import com.cowlark.fluxengine.decoders.DecoderProto;
 import com.cowlark.fluxengine.external.Crc;
 import com.cowlark.fluxengine.external.FmMfm;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,7 +45,8 @@ public class Smaky6Decoder extends Decoder
                 /* We just found sector 0. */
 
                 sectorId = 0;
-            } else
+            }
+            else
             {
                 /* Spurious... */
 

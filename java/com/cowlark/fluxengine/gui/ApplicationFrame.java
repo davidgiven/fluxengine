@@ -30,6 +30,7 @@ import swingtree.UIForPanel;
 import swingtree.UIForSplitPane;
 import swingtree.UIForTabbedPane;
 import swingtree.api.mvvm.ViewSupplier;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;

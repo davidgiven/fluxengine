@@ -1,0 +1,499 @@
+shortname = "FLEX"
+comment = "TSC FLEX 5.25\" and 8\" disks"
+read_support_status = DINOSAUR
+write_support_status = DINOSAUR
+
+documentation = [
+    """
+FLEX is an operating system for 6800 and 6809 based machines produced by Technical Systems Consultants in 1976. It originally started out as a single-user operating system intended for headless units (connected to serial terminals), later versions supported multiple users, multitasking, and was more Unix-like.
+
+The disks it uses are fairly ordinary IBM-scheme disks, and a variety of formats are supported; one interesting feature is that track 0 is always FM encoded, regardless of the rest of the disk. This makes them not dissimilar to some CP/M formats.
+"""
+]
+
+image_reader {
+    filename = "flex.img"
+    type = IMAGETYPE_IMG
+}
+
+image_writer {
+    filename = "flex.img"
+    type = IMAGETYPE_IMG
+}
+
+layout {
+    layoutdata = [
+        {
+            sector_size = 256
+        }
+    ]
+}
+
+decoder {
+    ibm {}
+}
+
+option_group = [
+    {
+        comment = "$formats"
+
+        option = [
+            {
+                name = "87"
+                comment = "87kB 5.25\" 35-track SSSD"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_40TRACK
+                        tracks = 35
+                        sides = 1
+                        layoutdata = [
+                            {
+                                physical {
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    encoding = FM
+                                    gap2 = 9
+                                    gap3 = 12
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "100"
+                comment = "100kB 5.25\" 40-track SSSD"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_40TRACK
+                        tracks = 40
+                        sides = 1
+                        layoutdata = [
+                            {
+                                physical {
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    encoding = FM
+                                    gap2 = 9
+                                    gap3 = 12
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "147"
+                comment = "147kB 5.25\" 35-track SSDD (FHL)"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_40TRACK
+                        tracks = 35
+                        sides = 1
+                        layoutdata = [
+                            {
+                                track = 0
+                                physical {
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
+                                }
+                            },
+                            {
+                                track = 1
+                                up_to_track = 34
+                                physical {
+                                    start_sector = 1
+                                    count = 17
+                                    skew = 3
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    gap3 = 20
+                                },
+                                {
+                                    track = 0
+                                    encoding = FM
+                                    gap2 = 9
+                                    gap3 = 12
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "155"
+                comment = "155kB 5.25\" 35-track SSDD (FHL)"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_40TRACK
+                        tracks = 35
+                        sides = 1
+                        layoutdata = [
+                            {
+                                track = 0
+                                physical {
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
+                                }
+                            },
+                            {
+                                track = 1
+                                up_to_track = 34
+                                physical {
+                                    start_sector = 1
+                                    count = 18
+                                    skew = 3
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    gap3 = 20
+                                },
+                                {
+                                    track = 0
+                                    encoding = FM
+                                    gap2 = 9
+                                    gap3 = 12
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "175"
+                comment = "175kB 5.25\" 35-track DSSD"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_40TRACK
+                        tracks = 35
+                        sides = 2
+                        layoutdata = [
+                            {
+                                side = 0
+                                physical {
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
+                                }
+                            },
+                            {
+                                side = 1
+                                physical {
+                                    start_sector = 11
+                                    count = 10
+                                    skew = 2
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    encoding = FM
+                                    gap2 = 9
+                                    gap3 = 12
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "200"
+                comment = "200kB 5.25\" 40-track DSSD"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_40TRACK
+                        tracks = 40
+                        sides = 2
+                        layoutdata = [
+                            {
+                                side = 0
+                                physical {
+                                    start_sector = 1
+                                    count = 10
+                                    skew = 2
+                                }
+                            },
+                            {
+                                side = 1
+                                physical {
+                                    start_sector = 11
+                                    count = 10
+                                    skew = 2
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    encoding = FM
+                                    gap2 = 9
+                                    gap3 = 12
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "288"
+                comment = "288kB 8\" 77-track SSSD"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_80TRACK
+                        tracks = 77
+                        sides = 1
+                        layoutdata = [
+                            {
+                                physical {
+                                    sector = [1, 6, 11, 3, 8, 13, 5, 10, 15, 2, 7, 12, 4, 9, 14]
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    target_rotational_period_ms = 166.667
+                                    target_clock_period_us = 2
+                                    encoding = FM
+                                    gap3 = 16
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "497"
+                comment = "497kB 8\" 77-track SSDD"
+                set_by_default = true
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_80TRACK
+                        tracks = 77
+                        sides = 1
+                        layoutdata = [
+                            {
+                                track = 0
+                                physical {
+                                    sector = [1, 6, 11, 3, 8, 13, 5, 10, 15, 2, 7, 12, 4, 9, 14]
+                                }
+                            },
+                            {
+                                track = 1
+                                up_to_track = 76
+                                physical {
+                                    sector = [1, 14, 3, 16, 5, 18, 7, 20, 9, 22, 11, 24, 13,
+                                              26, 2, 15, 4, 17, 6, 19, 8, 21, 10, 23, 12, 25]
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    target_rotational_period_ms = 166.667
+                                    target_clock_period_us = 2
+                                },
+                                {
+                                    track = 0
+                                    encoding = FM
+                                    gap3 = 16
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "577"
+                comment = "577kB 8\" 77-track DSSD"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_80TRACK
+                        tracks = 77
+                        sides = 2
+                        layoutdata = [
+                            {
+                                side = 0
+                                physical {
+                                    sector = [1, 6, 11, 3, 8, 13, 5, 10, 15, 2, 7, 12, 4, 9, 14]
+                                }
+                            },
+                            {
+                                side = 1
+                                physical {
+                                    sector = [16, 21, 26, 18, 23, 28, 20, 25, 30, 17, 22, 27, 19, 24, 29]
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    target_rotational_period_ms = 166.667
+                                    target_clock_period_us = 2
+                                    encoding = FM
+                                    gap3 = 16
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                name = "995"
+                comment = "995kB 8\" 77-track DSDD"
+
+                config {
+                    layout {
+                        format_type = FORMATTYPE_80TRACK
+                        tracks = 77
+                        sides = 2
+                        layoutdata = [
+                            {
+                                side = 0
+                                track = 0
+                                physical {
+                                    sector = [1, 6, 11, 3, 8, 13, 5, 10, 15, 2, 7, 12, 4, 9, 14]
+                                }
+                            },
+                            {
+                                side = 0
+                                track = 1
+                                up_to_track = 76
+                                physical {
+                                    sector = [1, 14, 3, 16, 5, 18, 7, 20, 9, 22, 11, 24, 13,
+                                              26, 2, 15, 4, 17, 6, 19, 8, 21, 10, 23, 12, 25]
+                                }
+                            },
+                            {
+                                side = 1
+                                track = 0
+                                physical {
+                                    sector = [16, 21, 26, 18, 23, 28, 20, 25, 30, 17, 22, 27, 19, 24, 29]
+                                }
+                            },
+                            {
+                                side = 1
+                                track = 1
+                                up_to_track = 76
+                                physical {
+                                    sector = [27, 40, 29, 42, 31, 44, 33, 46, 35, 48, 37, 50, 39,
+                                              52, 28, 41, 30, 43, 32, 45, 34, 47, 36, 49, 38, 51]
+                                }
+                            }
+                        ]
+                    }
+
+                    encoder {
+                        ibm {
+                            trackdata = [
+                                {
+                                    target_rotational_period_ms = 166.667
+                                    target_clock_period_us = 2
+                                },
+                                {
+                                    track = 0
+                                    encoding = FM
+                                    gap3 = 16
+                                    idam_byte = 62846
+                                    dam_byte = 62831
+                                    gap_fill_byte = 65535
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        ]
+    }
+]
+
+filesystem {
+    type = FLEX
+}

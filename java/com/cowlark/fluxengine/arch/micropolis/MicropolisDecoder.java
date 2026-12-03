@@ -234,7 +234,8 @@ public class MicropolisDecoder extends Decoder
             if (wantChecksum == micropolisChecksum(bytes.slice(1, 2 + 266)))
             {
                 checksumType = MicropolisDecoderProto.ChecksumType.MICROPOLIS;
-            } else if (wantChecksum == mzosChecksum(bytes.slice(
+            }
+            else if (wantChecksum == mzosChecksum(bytes.slice(
                     Micropolis.MICROPOLIS_HEADER_SIZE,
                     Micropolis.MICROPOLIS_PAYLOAD_SIZE)))
             {
@@ -250,7 +251,8 @@ public class MicropolisDecoder extends Decoder
             gotChecksum = mzosChecksum(bytes.slice(
                     Micropolis.MICROPOLIS_HEADER_SIZE,
                     Micropolis.MICROPOLIS_PAYLOAD_SIZE));
-        } else
+        }
+        else
         {
             gotChecksum = micropolisChecksum(bytes.slice(1, 2 + 266));
         }

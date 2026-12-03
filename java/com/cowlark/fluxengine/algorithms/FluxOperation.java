@@ -5,6 +5,7 @@ import com.cowlark.fluxengine.core.LogMessage;
 import com.cowlark.fluxengine.core.Logger;
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.subjects.ReplaySubject;
+
 import java.util.function.Consumer;
 
 /**
@@ -109,10 +110,12 @@ public abstract class FluxOperation<T extends FluxOperation<T>> implements Runna
                 init();
                 run();
                 subject.onComplete();
-            } catch (Throwable t)
+            }
+            catch (Throwable t)
             {
                 subject.onError(t);
-            } finally
+            }
+            finally
             {
                 Logger.setLogger(oldLogger);
                 synchronized (FluxOperation.class)
@@ -147,7 +150,8 @@ public abstract class FluxOperation<T extends FluxOperation<T>> implements Runna
             try
             {
                 thread.join();
-            } catch (InterruptedException e)
+            }
+            catch (InterruptedException e)
             {
                 Thread.currentThread().interrupt();
             }

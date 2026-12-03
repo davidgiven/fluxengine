@@ -12,6 +12,7 @@ import org.junit.Test;
 import org.junit.rules.TestRule;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -44,7 +45,8 @@ public class ConfigBuilderTest
             assertThat(proto.getShortname()).isEqualTo("myconfig");
             assertThat(proto.getTracks()).isEqualTo("c=0:2");
             assertThat(proto.getDocumentationList()).containsExactly("first", "second").inOrder();
-        } finally
+        }
+        finally
         {
             Files.deleteIfExists(file);
         }

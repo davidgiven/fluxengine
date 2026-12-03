@@ -12,6 +12,7 @@ import com.cowlark.fluxengine.core.Bytes;
 import com.cowlark.fluxengine.data.CylinderHeadSector;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
+
 import java.io.IOException;
 import java.nio.file.FileSystemException;
 import java.nio.file.InvalidPathException;
@@ -150,7 +151,8 @@ public class CbmFilesystem extends Filesystem
             if (nextTrack != 0)
             {
                 bw.write(blk.slice(2));
-            } else
+            }
+            else
             {
                 bw.write(blk.slice(2, nextSector));
                 break;

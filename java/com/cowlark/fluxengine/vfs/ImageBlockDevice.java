@@ -4,6 +4,7 @@ import com.cowlark.fluxengine.core.Bytes;
 import com.cowlark.fluxengine.data.CylinderHeadSector;
 import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
+
 import java.io.IOException;
 import java.nio.file.FileSystemException;
 
@@ -49,7 +50,8 @@ public class ImageBlockDevice extends BlockDevice
         try
         {
             fso.getImageWriter().writeImage(oldImage);
-        } catch (Exception e)
+        }
+        catch (Exception e)
         {
             // No writer configured or write failed; keep in-memory state
         }

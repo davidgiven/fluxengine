@@ -35,6 +35,7 @@ import org.indunet.fastproto.annotation.UInt8ArrayType;
 import org.indunet.fastproto.annotation.UInt8Type;
 import org.indunet.fastproto.exception.CodecException;
 import org.indunet.fastproto.exception.EncodingException;
+
 import java.io.IOException;
 import java.nio.file.FileSystemException;
 import java.nio.file.InvalidPathException;
@@ -257,7 +258,8 @@ public class RolandFilesystem extends Filesystem
         try
         {
             deleteDes(dir, findExistingFileFor(dir, filename));
-        } catch (NoSuchFileException e)
+        }
+        catch (NoSuchFileException e)
         {
         }
 
@@ -375,7 +377,8 @@ public class RolandFilesystem extends Filesystem
         try
         {
             return FastProto.decode(directory.toByteArray(), RolandDirectory.class);
-        } catch (CodecException e)
+        }
+        catch (CodecException e)
         {
             throw new FluxEngineFileSystemException("Invalid filesystem", e);
         }
@@ -387,7 +390,8 @@ public class RolandFilesystem extends Filesystem
         {
             Bytes bytes = new Bytes(FastProto.encode(dir));
             putRolandBlock(0, bytes);
-        } catch (EncodingException e)
+        }
+        catch (EncodingException e)
         {
             throw new FluxEngineFileSystemException("Invalid filesystem", e);
         }
@@ -404,8 +408,10 @@ public class RolandFilesystem extends Filesystem
     {
         @UInt8Type(offset = 0) public int flag;
 
-        @EncodingFormula(FilenameEncoder.class) @DecodingFormula(FilenameDecoder.class)
-        @StringType(offset = 1, length = 13) public String filename;
+        @EncodingFormula(FilenameEncoder.class)
+        @DecodingFormula(FilenameDecoder.class)
+        @StringType(offset = 1, length = 13)
+        public String filename;
 
         @UInt8Type(offset = 15) public int extent;
         @UInt8ArrayType(offset = 16, length = 16) public int[] blocks;

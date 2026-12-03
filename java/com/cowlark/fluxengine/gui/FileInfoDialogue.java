@@ -7,6 +7,7 @@ import com.google.common.collect.ImmutableMap;
 import sprouts.Var;
 import swingtree.UI;
 import swingtree.api.model.TableData;
+
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;

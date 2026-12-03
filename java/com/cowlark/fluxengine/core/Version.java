@@ -40,7 +40,8 @@ public final class Version
                     if (pv != null && !pv.isEmpty() && !pv.startsWith("$("))
                         return pv;
                 }
-            } catch (Exception e)
+            }
+            catch (Exception e)
             {
                 /* Ignore and fall back. */
             }

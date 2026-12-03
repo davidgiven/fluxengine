@@ -9,6 +9,7 @@ import com.cowlark.fluxengine.data.Geometry;
 import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.external.Crc;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -42,7 +43,8 @@ public class Td0ImageReader extends ImageReader
         try
         {
             input = new Bytes(Files.readAllBytes(Path.of(config.getFilename())));
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             throw new FluxEngineException("cannot open input file");
         }
@@ -152,7 +154,8 @@ public class Td0ImageReader extends ImageReader
 
                                     length = bre.read8();
                                     bw.write(bre.read(length));
-                                } else
+                                }
+                                else
                                 {
                                     /* Repeated block */
 
@@ -169,7 +172,8 @@ public class Td0ImageReader extends ImageReader
                             data = new Bytes(0);
                             break;
                     }
-                } else
+                }
+                else
                     data = new Bytes(0);
 
                 Sector sector = image.put(logicalCylinder, logicalHead, sectorId);

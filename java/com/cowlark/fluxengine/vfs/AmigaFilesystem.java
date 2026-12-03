@@ -30,6 +30,7 @@ import com.github.adflib.adflib.Volume;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
+
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -75,7 +76,8 @@ public class AmigaFilesystem extends Filesystem
             attrs
                     .put(FileAttributes.LENGTH.name(), Long.toString(e.size))
                     .put(FileAttributes.FILE_TYPE.name(), "file");
-        } else
+        }
+        else
         {
             b.setFileType(IS_DIR);
             attrs.put(FileAttributes.FILE_TYPE.name(), "dir");
@@ -219,7 +221,8 @@ public class AmigaFilesystem extends Filesystem
             for (int i = 0; i < size; i++)
                 out[i] = buf.get(i);
             return new Bytes(out);
-        } finally
+        }
+        finally
         {
             AdfFile.adfCloseFile(file);
         }
@@ -257,7 +260,8 @@ public class AmigaFilesystem extends Filesystem
             int written = AdfFile.adfWriteFile(file, bytes.size(), dup);
             if (written != bytes.size())
                 throw new IOException("short write");
-        } finally
+        }
+        finally
         {
             AdfFile.adfCloseFile(file);
         }
@@ -518,7 +522,8 @@ public class AmigaFilesystem extends Filesystem
                     for (int i = 0; i < src.length && i < size; i++)
                         buf.put(i, src[i]);
                     return AdfError.RC_OK;
-                } else
+                }
+                else
                 {
                     /* Sub-sector (e.g., 256 for RDSK): read full block and slice */
                     int blockNum = n * size / blockSize;
@@ -529,7 +534,8 @@ public class AmigaFilesystem extends Filesystem
                         buf.put(i, src[offsetInBlock + i]);
                     return AdfError.RC_OK;
                 }
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 return AdfError.RC_ERROR;
             }
@@ -554,7 +560,8 @@ public class AmigaFilesystem extends Filesystem
                         tmp[i] = buf.get(i);
                     underlying.putBlocks(n, new Bytes(tmp));
                     return AdfError.RC_OK;
-                } else
+                }
+                else
                 {
                     /* Sub-sector write: read-modify-write full block */
                     int blockNum = n * size / blockSize;
@@ -566,7 +573,8 @@ public class AmigaFilesystem extends Filesystem
                     underlying.putBlocks(blockNum, new Bytes(blockData));
                     return AdfError.RC_OK;
                 }
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 return AdfError.RC_ERROR;
             }

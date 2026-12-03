@@ -8,6 +8,7 @@ import com.cowlark.fluxengine.data.CylinderHeadSector;
 import com.cowlark.fluxengine.data.DiskLayout;
 import com.cowlark.fluxengine.data.Image;
 import com.cowlark.fluxengine.data.Sector;
+
 import java.io.IOException;
 import java.nio.file.FileSystemException;
 
@@ -68,7 +69,8 @@ public abstract class BlockDevice implements AutoCloseable
         try
         {
             return diskLayout.logicalSectorLocationsInFilesystemOrder.get(blockNumber);
-        } catch (IndexOutOfBoundsException e)
+        }
+        catch (IndexOutOfBoundsException e)
         {
             throw new FileSystemException(String.format(
                     "block number %d out of bounds",
@@ -139,7 +141,8 @@ public abstract class BlockDevice implements AutoCloseable
                 Bytes block = getBlock(blockNumber).slice(0, blockSize);
                 block.writer().seek(blockOffset).write(br.read(blockLen));
                 putBlock(blockNumber, block);
-            } else
+            }
+            else
             {
                 /* Complete block; just write */
 

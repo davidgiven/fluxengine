@@ -10,6 +10,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSortedMap;
 import lombok.EqualsAndHashCode;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -109,7 +110,8 @@ public class DiskLayout
                         throw new FluxEngineException(
                                 "filesystem sector order list doesn't contain the right number of" +
                                         " sectors");
-                } else
+                }
+                else
                     filesystemSectorOrder = new ArrayList<>(naturalSectorOrder);
 
                 Map<Integer, Integer> sectorIdToNaturalOrdering = new LinkedHashMap<>();
@@ -147,9 +149,9 @@ public class DiskLayout
         List<CylinderHead> physicalLocationsLocal = new ArrayList<>();
 
         for (int physicalCylinder = minPhysicalCylinder; physicalCylinder <= maxPhysicalCylinder;
-             physicalCylinder++)
+                physicalCylinder++)
             for (int physicalHead = minPhysicalHead; physicalHead <= maxPhysicalHead;
-                 physicalHead++)
+                    physicalHead++)
             {
                 CylinderHead ch = new CylinderHead(physicalCylinder, physicalHead);
                 PhysicalTrackLayout ptl = new PhysicalTrackLayout(
@@ -358,11 +360,13 @@ public class DiskLayout
                 if (id >= (sectorsProto.getStartSector() + sectorsProto.getCount()))
                     id -= sectorsProto.getCount();
             }
-        } else if (sectorsProto.getSectorCount() > 0)
+        }
+        else if (sectorsProto.getSectorCount() > 0)
         {
             for (int i = 0; i < sectorsProto.getSectorCount(); i++)
                 sectors.add(sectorsProto.getSector(i));
-        } else
+        }
+        else
             throw new FluxEngineException("LAYOUT: no sectors in sector definition!");
 
         return sectors;

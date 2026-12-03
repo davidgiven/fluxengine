@@ -10,6 +10,7 @@ import org.fife.ui.autocomplete.DefaultCompletionProvider;
 import org.fife.ui.rsyntaxtextarea.RSyntaxTextArea;
 import org.fife.ui.rsyntaxtextarea.Token;
 import org.protowire.pxf.Ast;
+
 import javax.swing.text.JTextComponent;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -44,7 +45,8 @@ public final class PxfCompletionProvider extends DefaultCompletionProvider
                     return false;
                 if (index == statement.size() - 1)
                     return !prefix.isEmpty() && token.equals(prefix);
-            } else if (!token.equals(","))
+            }
+            else if (!token.equals(","))
                 return false;
             expectValue = !expectValue;
         }
@@ -84,7 +86,8 @@ public final class PxfCompletionProvider extends DefaultCompletionProvider
                             return null;
                         if (!token.isComment())
                             tokens.add("\"\"");
-                    } else if (!token.isWhitespace())
+                    }
+                    else if (!token.isWhitespace())
                     {
                         String raw =
                                 token.getLexeme().substring(
@@ -212,7 +215,8 @@ public final class PxfCompletionProvider extends DefaultCompletionProvider
                 return new ArrayList<>();
             for (FieldDescriptor field : scope.message().getFields())
                 add(completions, field.getName(), prefix, PxfIdentifierToolTips.describe(field));
-        } else if (statement.size() >= 2 &&
+        }
+        else if (statement.size() >= 2 &&
                 (statement.get(1).equals("=") || statement.get(1).equals(":")))
         {
             /* Only enum and boolean values have schema-defined literal candidates. A list

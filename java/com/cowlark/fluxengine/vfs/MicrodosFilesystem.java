@@ -11,6 +11,7 @@ import com.cowlark.fluxengine.core.ByteWriter;
 import com.cowlark.fluxengine.core.Bytes;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.InvalidPathException;
@@ -201,7 +202,8 @@ public class MicrodosFilesystem extends Filesystem
                 {
                     sectors = w & 0x7fff;
                     break;
-                } else
+                }
+                else
                 {
                     if (rbr.eof())
                         break;

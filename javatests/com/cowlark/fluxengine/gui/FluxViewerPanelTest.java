@@ -14,6 +14,7 @@ import com.google.common.collect.ImmutableList;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+
 import javax.imageio.ImageIO;
 import javax.swing.JComponent;
 import javax.swing.JMenuItem;
@@ -101,7 +102,8 @@ public class FluxViewerPanelTest
         try
         {
             viewport.paint(graphics);
-        } finally
+        }
+        finally
         {
             graphics.dispose();
         }
@@ -117,7 +119,8 @@ public class FluxViewerPanelTest
         try
         {
             ImageIO.write(image, "png", new File(output, name + ".png"));
-        } catch (IOException exception)
+        }
+        catch (IOException exception)
         {
             throw new AssertionError(exception);
         }
@@ -326,15 +329,18 @@ public class FluxViewerPanelTest
                     snapshot(theme instanceof FlatDarkLaf ? "dark-theme" : "light-theme", image);
                 }
                 panel.dispose();
-            } catch (Exception exception)
+            }
+            catch (Exception exception)
             {
                 throw new AssertionError(exception);
-            } finally
+            }
+            finally
             {
                 try
                 {
                     UIManager.setLookAndFeel(original);
-                } catch (Exception exception)
+                }
+                catch (Exception exception)
                 {
                     throw new AssertionError(exception);
                 }
@@ -421,7 +427,8 @@ public class FluxViewerPanelTest
                 panel.zoom(-1, 200);
                 assertThat(canvas.getWidth()).isGreaterThan(width);
                 assertThat(viewport.getViewPosition().x).isGreaterThan(40);
-            } finally
+            }
+            finally
             {
                 panel.removeNotify();
                 panel.dispose();

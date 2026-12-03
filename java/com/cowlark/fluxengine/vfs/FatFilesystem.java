@@ -32,6 +32,7 @@ import org.elm_chan.ff.FatFs;
 import org.elm_chan.ff.Fil;
 import org.elm_chan.ff.FilInfo;
 import org.elm_chan.ff.MkfsParm;
+
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.file.AccessDeniedException;
@@ -84,7 +85,8 @@ public class FatFilesystem extends Filesystem
             attrsBuilder
                     .put(FileAttributes.LENGTH.name(), Long.toString(length))
                     .put(FileAttributes.FILE_TYPE.name(), "file");
-        } else
+        }
+        else
         {
             direntBuilder.setFileType(IS_DIR);
             attrsBuilder.put(FileAttributes.FILE_TYPE.name(), "dir");
@@ -234,7 +236,8 @@ public class FatFilesystem extends Filesystem
             int[] br = new int[1];
             checkResult(fatFilesystem.read(fil, buf, size, br));
             return new Bytes(buf);
-        } finally
+        }
+        finally
         {
             fatFilesystem.close(fil);
         }
@@ -266,7 +269,8 @@ public class FatFilesystem extends Filesystem
 
             int[] bw = new int[1];
             checkResult(fatFilesystem.write(fil, buf, bytes.size(), bw));
-        } finally
+        }
+        finally
         {
             checkResult(fatFilesystem.close(fil));
         }
@@ -369,7 +373,8 @@ public class FatFilesystem extends Filesystem
                 byte[] src = bytes.toByteArray();
                 System.arraycopy(src, 0, buff, 0, src.length);
                 return RES_OK;
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 return RES_ERROR;
             }
@@ -382,7 +387,8 @@ public class FatFilesystem extends Filesystem
             {
                 underlying.putBlocks((int) sector, new Bytes(buff));
                 return RES_OK;
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 return RES_ERROR;
             }
@@ -399,7 +405,8 @@ public class FatFilesystem extends Filesystem
                 for (int i = 0; i < src.length; i++)
                     buff.put(i, src[i]);
                 return RES_OK;
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 return RES_ERROR;
             }
@@ -416,7 +423,8 @@ public class FatFilesystem extends Filesystem
                     tmp[i] = buff.get(i);
                 underlying.putBlocks((int) sector, new Bytes(tmp));
                 return RES_OK;
-            } catch (IOException e)
+            }
+            catch (IOException e)
             {
                 return RES_ERROR;
             }

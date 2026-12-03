@@ -20,6 +20,7 @@ import org.jdesktop.swingx.treetable.AbstractMutableTreeTableNode;
 import org.jdesktop.swingx.treetable.DefaultTreeTableModel;
 import sprouts.ValueSet;
 import sprouts.Var;
+
 import javax.swing.SwingUtilities;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
@@ -170,7 +171,8 @@ public class FilesystemTreeTableModel extends DefaultTreeTableModel
                         Integer.parseInt(attrs.get(FilesystemAttributes.USED_BLOCKS.name()));
                 bytesTotal.set(totalBlocks * blockSize);
                 bytesUsed.set(usedBlocks * blockSize);
-            } catch (NumberFormatException e)
+            }
+            catch (NumberFormatException e)
             {
                 bytesTotal.set(0);
                 bytesUsed.set(0);
@@ -393,7 +395,8 @@ public class FilesystemTreeTableModel extends DefaultTreeTableModel
                     removeNodeFromParent(existing);
                     insertNodeInto(existing, dir, targetIndex);
                 }
-            } else
+            }
+            else
             {
                 /* New child */
                 FsNode newNode = switch (wanted.fileType())

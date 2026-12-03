@@ -3,6 +3,7 @@ package com.cowlark.fluxengine.core.flags;
 import com.cowlark.fluxengine.core.FluxEngineException;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Sets;
+
 import java.util.Set;
 import java.util.function.Predicate;
 
@@ -65,12 +66,14 @@ public class Flags
             if (thisArg.isEmpty())
             {
                 /* Ignore this argument. */
-            } else if (thisArg.charAt(0) != '-')
+            }
+            else if (thisArg.charAt(0) != '-')
             {
                 /* This is a filename. */
                 if (!callback.test(thisArg))
                     filenames.add(thisArg);
-            } else
+            }
+            else
             {
                 if (thisArg.length() > 1 && thisArg.charAt(1) == '-')
                 {
@@ -80,20 +83,23 @@ public class Flags
                     {
                         key = thisArg.substring(0, equals);
                         value = thisArg.substring(equals + 1);
-                    } else
+                    }
+                    else
                     {
                         key = thisArg;
                         value = thatArg;
                         useThat = true;
                     }
-                } else
+                }
+                else
                 {
                     /* Short option. */
                     if (thisArg.length() > 2)
                     {
                         key = thisArg.substring(0, 2);
                         value = thisArg.substring(2);
-                    } else
+                    }
+                    else
                     {
                         key = thisArg;
                         value = thatArg;

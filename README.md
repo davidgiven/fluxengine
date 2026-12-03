@@ -131,6 +131,7 @@ choices because they can store multiple types of file system.
 | [`epsonqx10`](doc/disk-epsonqx10.md) | Epson QX-10: CP/M; 5.25" 40-track DSDD | 🦖 | 🦖 | CPMFS  |
 | [`f85`](doc/disk-f85.md) | Durango F85: 461kB 5.25" 77-track SS | 🦖 |  |  |
 | [`fb100`](doc/disk-fb100.md) | Brother FB-100: 100kB 3.5" 40-track SSSD | 🦖 |  |  |
+| [`flex`](doc/disk-flex.md) | FLEX: TSC FLEX 5.25" and 8" disks | 🦖 | 🦖 |  |
 | [`hplif`](doc/disk-hplif.md) | Hewlett-Packard LIF: a variety of disk formats used by HP | 🦄 | 🦄 | LIF  |
 | [`ibm`](doc/disk-ibm.md) | IBM PC: Generic PC 3.5"/5.25" disks | 🦄 | 🦄 | FATFS  |
 | [`icl30`](doc/disk-icl30.md) | ICL Model 30: CP/M; 263kB 35-track DSSD | 🦖 |  | CPMFS  |

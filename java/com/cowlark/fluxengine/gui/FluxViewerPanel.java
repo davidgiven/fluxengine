@@ -19,6 +19,7 @@ import com.cowlark.fluxengine.external.Crc;
 import com.formdev.flatlaf.util.UIScale;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
+
 import javax.swing.JComponent;
 import javax.swing.JInternalFrame;
 import javax.swing.JPanel;
@@ -145,7 +146,8 @@ public class FluxViewerPanel extends JInternalFrame
                 {
                     scaleInitialised = true;
                     updateScale(fitScale());
-                } else
+                }
+                else
                     updateScale(nanosecondsPerPixel);
             }
         });
@@ -204,7 +206,8 @@ public class FluxViewerPanel extends JInternalFrame
                     /* Restore pointer coordinates after moving the canvas beneath the mouse. */
                     pointer = new Point(viewport.getViewPosition().x + position.x, position.y);
                     interactionDirty = true;
-                } else
+                }
+                else
                     trackPointer(event);
             }
 
@@ -424,7 +427,8 @@ public class FluxViewerPanel extends JInternalFrame
             /* Apply wheel zoom and restore the anchor within the available scroll range. */
             updateScale(Math.min(fitScale(), nanosecondsPerPixel * Math.pow(1.2, rotation)));
             setScrollX(Math.round(CONTENT_PADDING + time / nanosecondsPerPixel - anchorX));
-        } finally
+        }
+        finally
         {
             viewport.immediate = false;
         }
@@ -678,7 +682,8 @@ public class FluxViewerPanel extends JInternalFrame
                     label,
                     rect.x + BORDER,
                     rect.y + (rect.height - g.getFontMetrics().getHeight()) / 2);
-        } finally
+        }
+        finally
         {
             g.dispose();
         }
@@ -736,7 +741,8 @@ public class FluxViewerPanel extends JInternalFrame
                         x - g.getFontMetrics().stringWidth(label) - BORDER,
                         centre(1) - g.getFontMetrics().getHeight() / 2);
             }
-        } finally
+        }
+        finally
         {
             g.dispose();
         }
@@ -789,7 +795,8 @@ public class FluxViewerPanel extends JInternalFrame
                         x - g.getFontMetrics().stringWidth(label) - BORDER,
                         centre(4) - g.getFontMetrics().getHeight());
             }
-        } finally
+        }
+        finally
         {
             g.dispose();
         }
@@ -815,7 +822,8 @@ public class FluxViewerPanel extends JInternalFrame
                         density));
                 graphics.fillRect(x, centre(4) - half, 1, blockHeight());
             }
-        } else
+        }
+        else
         {
             /* At close scales, draw each visible transition as an individual pulse. */
             graphics.setColor(UiUtils.HEADER_COLOUR);
@@ -1019,7 +1027,8 @@ public class FluxViewerPanel extends JInternalFrame
             {
                 pendingPosition = null;
                 super.setViewPosition(position);
-            } else
+            }
+            else
             {
                 pendingPosition = new Point(position);
                 interactionDirty = true;
@@ -1056,7 +1065,8 @@ public class FluxViewerPanel extends JInternalFrame
             try
             {
                 redraw(copy);
-            } finally
+            }
+            finally
             {
                 copy.dispose();
             }

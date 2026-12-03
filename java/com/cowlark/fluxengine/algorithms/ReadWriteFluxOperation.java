@@ -32,6 +32,7 @@ import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableCollection;
 import com.google.common.collect.ImmutableList;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -250,7 +251,8 @@ public abstract class ReadWriteFluxOperation extends FluxOperation<ReadWriteFlux
             try
             {
                 resource.close();
-            } catch (Exception e)
+            }
+            catch (Exception e)
             {
                 throw new RuntimeException(e);
             }
@@ -346,7 +348,8 @@ public abstract class ReadWriteFluxOperation extends FluxOperation<ReadWriteFlux
                 rgr.result = ReadResult.GOOD_READ;
                 if (getConfig().getDecoder().getSkipUnnecessaryTracks())
                     break;
-            } else if (fluxSourceIterator.hasNext())
+            }
+            else if (fluxSourceIterator.hasNext())
             {
                 /* The flux source claims it can do more reads, so mark this
                  * group as being retryable. */
@@ -608,7 +611,7 @@ public abstract class ReadWriteFluxOperation extends FluxOperation<ReadWriteFlux
                 for (; ; )
                 {
                     for (int offset = 0; offset < ltl.groupSize;
-                         offset += getDiskLayout().headWidth)
+                            offset += getDiskLayout().headWidth)
                     {
                         int physicalCylinder = ltl.physicalCylinder + offset;
                         int physicalHead = ltl.physicalHead;
@@ -631,7 +634,8 @@ public abstract class ReadWriteFluxOperation extends FluxOperation<ReadWriteFlux
                                         (int) (fluxmap.durationNs() / 1e6),
                                         fluxmap.bytes());
                             }
-                        } else
+                        }
+                        else
                             erase = true;
 
                         if (erase)
@@ -700,7 +704,7 @@ public abstract class ReadWriteFluxOperation extends FluxOperation<ReadWriteFlux
                 for (; ; )
                 {
                     for (int offset = 0; offset < ltl.groupSize;
-                         offset += getDiskLayout().headWidth)
+                            offset += getDiskLayout().headWidth)
                     {
                         int physicalCylinder = ltl.physicalCylinder + offset;
                         int physicalHead = ltl.physicalHead;
@@ -731,7 +735,8 @@ public abstract class ReadWriteFluxOperation extends FluxOperation<ReadWriteFlux
                                         (int) (fluxmap.durationNs() / 1e6),
                                         fluxmap.bytes());
                             }
-                        } else
+                        }
+                        else
                             erase = true;
 
                         if (erase)
@@ -781,7 +786,8 @@ public abstract class ReadWriteFluxOperation extends FluxOperation<ReadWriteFlux
             track = new Track();
             track.ltl = ltl;
             disk.tracksByPhysicalLocation.put(pch, track);
-        } else
+        }
+        else
             track = tracks.getFirst();
         return track;
     }

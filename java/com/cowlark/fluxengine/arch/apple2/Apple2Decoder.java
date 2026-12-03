@@ -190,7 +190,8 @@ public class Apple2Decoder extends Decoder
             {
                 /* 6 bit */
                 output.setByte(i - 86, (byte) (output.getByte(i - 86) | (checksum << 2)));
-            } else
+            }
+            else
             {
                 /* 3 * 2 bit */
                 output.setByte(i, (byte) (((checksum >> 1) & 0x01) | ((checksum << 1) & 0x02)));

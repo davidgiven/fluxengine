@@ -11,6 +11,7 @@ import com.cowlark.fluxengine.data.Sector;
 import com.cowlark.fluxengine.encoders.Encoder;
 import com.cowlark.fluxengine.external.Crc;
 import com.cowlark.fluxengine.victor9k.Victor9kEncoderProto;
+
 import java.util.List;
 
 /**

@@ -25,6 +25,7 @@ import sprouts.Association;
 import sprouts.From;
 import swingtree.SwingTree;
 import swingtree.threading.EventProcessor;
+
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JLabel;
@@ -293,8 +294,8 @@ public class CustomFormatTest
                                     chooser.showOpenDialog(panel)).thenReturn(JFileChooser.CANCEL_OPTION)))
             {
                 dialogs.when(() -> JOptionPane.showConfirmDialog(
-                        panel, "You have unsaved changes. Do you want to discard them?",
-                        "Unsaved changes", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE))
+                                panel, "You have unsaved changes. Do you want to discard them?",
+                                "Unsaved changes", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE))
                         .thenReturn(JOptionPane.NO_OPTION, JOptionPane.YES_OPTION);
                 button(panel, "Load").doClick();
                 assertThat(choosers.constructed()).isEmpty();

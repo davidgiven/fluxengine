@@ -3,6 +3,7 @@ package com.cowlark.fluxengine.gui;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.google.common.collect.ImmutableList;
 import swingtree.threading.EventProcessor;
+
 import javax.swing.UIManager;
 import java.util.prefs.Preferences;
 
@@ -22,7 +23,8 @@ public class Gui
         try
         {
             new Gui().run(ImmutableList.copyOf(args));
-        } catch (Exception e)
+        }
+        catch (Exception e)
         {
             throw new RuntimeException(e);
         }

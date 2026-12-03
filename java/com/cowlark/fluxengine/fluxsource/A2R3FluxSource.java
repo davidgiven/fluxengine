@@ -13,6 +13,7 @@ import com.cowlark.fluxengine.external.A2R3;
 import com.cowlark.fluxengine.external.DriveType;
 import com.google.common.collect.ImmutableList;
 import org.indunet.fastproto.FastProto;
+
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Path;
@@ -54,7 +55,8 @@ public class A2R3FluxSource extends FluxSource
             {
                 require(info == null, "duplicate INFO chunk");
                 info = FastProto.decode(take(body, 37), A2R3.Info.class);
-            } else if (chunk.id == A2R3.CHUNK_RWCP)
+            }
+            else if (chunk.id == A2R3.CHUNK_RWCP)
                 readCaptures(body, info);
         }
 

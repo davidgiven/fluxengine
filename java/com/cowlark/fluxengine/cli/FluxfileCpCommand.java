@@ -110,7 +110,8 @@ public class FluxfileCpCommand implements Command
         {
             System.out.println("writing back output file");
             Fl2FluxSink.saveFl2File(outputFilenameFlag.get(), outBuilder);
-        } else
+        }
+        else
             System.out.println("output file not modified");
     }
 }
