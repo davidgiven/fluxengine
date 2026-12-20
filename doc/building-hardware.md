@@ -336,9 +336,15 @@ INDEX360 ---+ 3.1|     | 1.7+------ DISKCHG --+34+33+--+
 
 Notes:
 
-  - `DIR/SIDE1` is the step direction pin. During reads or writes, `SIDE1` is
-  also multiplexed onto it, because some drives expect this. This is harmless
-  on other drives because the `DIR` pin is ignored during reads or writes.
+  - `DIR/SIDE1` is the step direction pin. During reads or writes, `SIDE1` is also
+    multiplexed onto it, because some drives expect this (this is usually
+    configurable by a jumper; e.g. the [Shugart SA850 and
+    SA851](https://www.bitsavers.org/pdf/shugart/SA8xx/39017-0_SA850_851_OEM_Manual_Nov80.pdf#page=44),
+    the [Qume DataTrak
+    8](https://bitsavers.org/pdf/qume/floppy/30008_Qume_DataTrak_8_Maintenance_Manual_Jan81.pdf#page=23),
+    the [Mitsubishi
+    M2896-63](https://hxc2001.com/download/datasheet/floppy/thirdparty/Mitsubishi_Electric/M2896-63_OEM_Manual_Jan84.pdf#page=57)).
+    This is harmless on other drives because the `DIR` pin is ignored during reads or writes.
 
   - `TX` is the debug UART port. It's on pin 12.7 because the board routes it
   to the USB serial port on the programmer, so you can get debug information
