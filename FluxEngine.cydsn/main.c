@@ -286,6 +286,14 @@ static void seek_to(int track)
     print("finished seek");
 }
 
+static void seek_and_select_side(uint8_t side)
+{
+    /* Select the head after seeking because some drives multiplex SIDE1 onto DIR. */
+    seek_to(current_track);
+    SIDE_REG_Write(side);
+    STEP_REG_Write(side);
+}
+
 static void cmd_seek(struct seek_frame* f)
 {
     seek_to(f->track);
@@ -419,9 +427,7 @@ static void init_capture_dma(void)
 
 static void cmd_read(struct read_frame* f)
 {
-    seek_to(current_track);
-    SIDE_REG_Write(f->side);
-    STEP_REG_Write(f->side); /* for drives which multiplex SIDE and DIR */
+    seek_and_select_side(f->side);
     /* Do slow setup *before* we go into the real-time bit. */
     
     {
@@ -564,9 +570,7 @@ static void cmd_write(struct write_frame* f)
         return;
     }
     
-    seek_to(current_track);    
-    SIDE_REG_Write(f->side);
-    STEP_REG_Write(f->side); /* for drives which multiplex SIDE and DIR */
+    seek_and_select_side(f->side);
     SEQUENCER_CONTROL_Write(1); /* put the sequencer into reset */
     {
         uint8_t i = CyEnterCriticalSection();        
@@ -589,7 +593,7 @@ static void cmd_write(struct write_frame* f)
     int old_reading_from_td = -1;
     for (;;)
     {
-        //CyWdtClear();
+        /* CyWdtClear(); */
 
         /* Read data from USB into the buffers. */
         
@@ -695,8 +699,7 @@ abort:
 
 static void cmd_erase(struct erase_frame* f)
 {
-    SIDE_REG_Write(f->side);
-    seek_to(current_track);
+    seek_and_select_side(f->side);
     /* Disk is now spinning. */
     
     print("start erasing");
@@ -709,6 +712,7 @@ static void cmd_erase(struct erase_frame* f)
     while (!index_irq)
         ;
     ERASE_REG_Write(0);
+    STEP_REG_Write(0);
     hardsec_index_threshold = 0;
     print("stop erasing");
 
